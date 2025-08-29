@@ -1,0 +1,31 @@
+:root {
+    --viewport-height: 100vh;
+    --viewport-width: 100vw;
+
+    --container-max-width: 50rem;
+    --container-padding-inline: var(--space-m);
+    --container-sm: 28rem;
+
+    --size-100: clamp(0.7rem, 0.6rem + 0.63vw, 1rem);
+    --size-200: clamp(0.9rem, 0.76rem + 0.88vw, 1.3rem);
+    --size-300: clamp(1rem, 0.84rem + 1vw, 1.5rem);
+    --size-400: clamp(1.4rem, 1.2rem + 1.25vw, 2rem);
+    --size-500: clamp(1.8rem, 1.52rem + 1.75vw, 2.4rem);
+
+    --size-icon-m: var(--size-100);
+    --size-icon-l: var(--size-200);
+    --size-icon-container-l: var(--size-400);
+    --size-checkbox: var(--size-100);
+    --size-logo: var(--size-400);
+    --size-icon-timeline: clamp(1.3rem, 1.2rem + 0.5vw, 1.6rem);
+
+    --layout-grid-item-min: clamp(15rem, 11rem + 15vw, 20rem);
+    --layout-grid-permissions-min: clamp(11rem, 9rem + 8vw, 14rem);
+
+    --layout-form-label-width: 7rem;
+    --layout-form-input-min-width: 14rem;
+
+    --size-entity-list-min-height: 11rem;
+    --size-entity-list-max-height: 14rem;
+    --size-subject-card-time-width: clamp(3.75rem, 3rem + 3vw, 4.5rem);
+}

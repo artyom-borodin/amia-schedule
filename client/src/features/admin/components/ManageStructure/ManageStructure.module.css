@@ -1,0 +1,17 @@
+.container h3 {
+    margin-top: var(--space-0);
+    margin-bottom: var(--space-l);
+    font-size: var(--fs-500);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--layout-grid-item-min), 1fr));
+    gap: var(--space-l);
+}
+
+.instruction {
+    font-size: var(--fs-200);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-xs);
+}

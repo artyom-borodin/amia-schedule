@@ -1,0 +1,37 @@
+.settingsBlock {
+    margin-bottom: var(--space-m);
+    padding: var(--space-0);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: var(--border-width-sm) solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+    background-color: var(--color-bg-secondary);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: var(--space-m); 
+    font-size: var(--fs-300);
+    font-weight: var(--font-weight-semibold);
+    user-select: none;
+    transition: background-color var(--transition-duration) var(--transition-timing-function);
+}
+
+.header:hover {
+    background-color: var(--color-bg-tertiary);
+}
+
+.header svg {
+    --icon-size: var(--size-icon-m);
+    color: var(--color-text-secondary);
+    width: var(--icon-size);
+    height: var(--icon-size);
+}
+
+.content {
+    padding: var(--space-m);
+    padding-top: var(--space-s);
+}

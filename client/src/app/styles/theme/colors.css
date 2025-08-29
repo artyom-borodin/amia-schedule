@@ -1,0 +1,44 @@
+:root {
+    --color-primary-hsl: 207, 73%, 57%;
+    --color-primary: hsl(var(--color-primary-hsl));
+    --color-primary-dark: hsl(207, 61%, 49%);
+    --color-primary-light: hsl(207, 82%, 95%);
+
+    --color-gray-0: hsl(210, 20%, 98%);  
+    --color-gray-50: hsl(210, 25%, 96%); 
+    --color-gray-100: hsl(210, 22%, 93%);
+    --color-gray-500: hsl(210, 14%, 56%); 
+    --color-gray-900: hsl(210, 29%, 29%);
+    --color-white: hsl(0, 0%, 100%);      
+
+    --color-bg-primary: var(--color-gray-0);
+    --color-bg-secondary: var(--color-white);
+    --color-bg-tertiary: var(--color-gray-50);
+
+    --color-text-primary: var(--color-gray-900);
+    --color-text-secondary: var(--color-gray-500);
+    --color-text-on-primary: var(--color-white);
+
+    --color-border: var(--color-gray-100);
+    --color-border-focus: var(--color-primary);
+
+    --color-success-hsl: 145, 63%, 42%;
+    --color-error-hsl: 6, 78%, 57%;
+    --color-info-hsl: 39, 92%, 53%;
+    --color-warning-hsl: 30, 96%, 54%;
+
+    --color-success: hsl(var(--color-success-hsl));
+    --color-success-bg: hsl(145, 76%, 95%);
+    --color-error: hsl(var(--color-error-hsl));
+    --color-error-bg: hsl(6, 96%, 96%);
+    --color-info: hsl(var(--color-info-hsl));
+    --color-info-bg: hsl(39, 96%, 95%);
+    --color-warning: hsl(var(--color-warning-hsl));
+    --color-warning-bg: hsl(30, 96%, 95%);
+    --color-disabled-bg: hsl(210, 10%, 76%);
+
+    --color-black-rgb: 0, 0, 0;
+    --color-white-rgb: 255, 255, 255;
+    --color-overlay-dark: rgba(var(--color-black-rgb), 0.1);
+    --color-overlay-light: rgba(var(--color-white-rgb), 0.2);
+}

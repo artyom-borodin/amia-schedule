@@ -1,0 +1,62 @@
+.dashboard {
+    width: 100%;
+}
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-s);
+    padding-bottom: var(--space-m);
+    border-bottom: var(--border-width-sm) solid var(--color-border);
+    margin-bottom: var(--space-l);
+}
+
+.header p {
+    color: var(--color-text-secondary);
+    word-break: break-all;
+}
+
+.header code {
+    background-color: var(--color-bg-tertiary);
+    padding: var(--space-2xs) var(--space-xs);
+    border-radius: var(--border-radius-sm);
+    font-family: var(--font-family-code);
+    color: var(--color-text-primary);
+}
+
+.tabs {
+    display: flex;
+    gap: var(--space-xs);
+    border-bottom: var(--border-width-sm) solid var(--color-border);
+    margin-bottom: var(--space-l);
+    overflow-x: auto;
+}
+
+.tabButton {
+    padding: var(--space-s) var(--space-m);
+    cursor: pointer;
+    border: var(--space-0);
+    border-bottom: var(--border-width-lg) solid transparent;
+    background: none;
+    color: var(--color-text-secondary);
+    font-weight: var(--font-weight-semibold);
+    border-radius: var(--space-0);
+    margin-bottom: calc(-1 * var(--border-width-sm));
+    white-space: nowrap;
+}
+
+.tabButton:hover {
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-tertiary);
+}
+
+.tabButton.active {
+    border-bottom-color: var(--color-primary);
+    color: var(--color-text-primary);
+}
+
+.tabContent {
+    padding-top: var(--space-m);
+}

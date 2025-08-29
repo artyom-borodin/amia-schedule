@@ -1,0 +1,39 @@
+.container h3 {
+    margin-top: var(--space-0);
+    margin-bottom: var(--space-l);
+    font-size: var(--fs-500);
+}
+
+.toggle {
+    display: flex;
+    flex-wrap: wrap;
+    background-color: var(--color-bg-tertiary);
+    border-radius: var(--border-radius-md);
+    padding: var(--space-2xs);
+    margin-bottom: var(--space-l);
+    gap: var(--space-2xs);
+}
+
+.toggle button {
+    flex-grow: 1;
+    padding: var(--space-xs) var(--space-s);
+    border: var(--space-0);
+    background: none;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    border-radius: var(--border-radius-sm);
+    transition: var(--transition-base);
+}
+
+.toggle button.active {
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.managerWrapper {
+    border: var(--border-width-sm) solid var(--color-border);
+    padding: var(--space-l);
+    border-radius: var(--border-radius-lg);
+}

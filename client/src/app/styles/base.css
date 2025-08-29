@@ -1,0 +1,95 @@
+body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-size: var(--fs-200);
+}
+
+button,
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    padding: var(--space-btn-y) var(--space-btn-x);
+    border-radius: var(--border-radius-md);
+    border: var(--border-width-sm) solid transparent;
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: var(--transition-base);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+button.primary,
+.button.primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+    border-color: var(--color-primary);
+}
+
+button.primary:not(:disabled):hover,
+.button.primary:not(:disabled):hover {
+    background-color: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+    transform: translateY(var(--transform-translate-y-sm));
+    box-shadow: var(--shadow-md);
+}
+
+button.secondary,
+.button.secondary {
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+    border-color: var(--color-border);
+}
+
+button.secondary:not(:disabled):hover,
+.button.secondary:not(:disabled):hover {
+    background-color: var(--color-gray-100);
+    border-color: var(--color-gray-500);
+}
+
+button:disabled,
+.button:disabled {
+    background-color: var(--color-disabled-bg);
+    border-color: var(--color-disabled-bg);
+    color: var(--color-text-secondary);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: var(--space-input-y) var(--space-input-x);
+    border-radius: var(--border-radius-md);
+    border: var(--border-width-sm) solid var(--color-border);
+    background-color: var(--color-bg-secondary);
+    transition: var(--transition-base);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-border-focus);
+    box-shadow: 0 0 0 var(--focus-ring-width) var(--color-primary-light);
+}
+
+.card {
+    background: var(--color-bg-secondary);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--space-m);
+}
+
+* {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+    display: none;
+}

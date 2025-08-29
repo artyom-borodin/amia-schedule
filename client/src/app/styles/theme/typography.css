@@ -1,0 +1,24 @@
+:root {
+    --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-family-code: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --line-height-none: 1;
+    --line-height-tight: 1.2;
+    --line-height-base: 1.6;
+
+    --letter-spacing-tight: -0.03125em;
+
+    --fs-100: clamp(0.6rem, 0.57rem + 0.19vw, 0.7rem);
+    --fs-200: clamp(0.65rem, 0.62rem + 0.17vw, 0.75rem);
+    --fs-300: clamp(0.7rem, 0.66rem + 0.21vw, 0.8rem);
+    --fs-400: clamp(0.7rem, 0.64rem + 0.38vw, 0.9rem);
+    --fs-500: clamp(0.8rem, 0.72rem + 0.5vw, 1rem);
+    --fs-600: clamp(1rem, 0.91rem + 0.55vw, 1.2rem);
+    --fs-700: clamp(1.5rem, 1.2rem + 1.88vw, 2.1rem);
+    --fs-800: clamp(1.5rem, 1.2rem + 1.88vw, 2.8rem);
+}

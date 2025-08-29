@@ -1,0 +1,64 @@
+.container h4 {
+    margin-top: var(--space-0);
+    margin-bottom: var(--space-l);
+    font-size: var(--fs-400);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.formGroup label {
+    font-weight: var(--font-weight-medium);
+}
+
+.hint {
+    font-size: var(--fs-200);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-xs);
+}
+
+.metaInfo {
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--border-radius-md);
+    font-size: var(--fs-100);
+    background-color: var(--color-info-bg);
+    color: var(--color-info);
+    border: var(--border-width-sm) solid var(--color-info);
+}
+
+.message {
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--border-radius-md);
+    margin-top: var(--space-m);
+    border: var(--border-width-sm) solid;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: var(--fs-100);
+}
+
+.message.info {
+    background-color: var(--color-info-bg);
+    border-color: var(--color-info);
+    color: var(--color-info);
+}
+
+.message.success {
+    background-color: var(--color-success-bg);
+    border-color: var(--color-success);
+    color: var(--color-success);
+}
+
+.message.error {
+    background-color: var(--color-error-bg);
+    border-color: var(--color-error);
+    color: var(--color-error);
+}

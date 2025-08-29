@@ -1,0 +1,36 @@
+.loginContainer {
+    text-align: center;
+    max-width: var(--container-sm);
+    margin: var(--space-xl) auto;
+}
+
+.loginContainer h3 {
+    margin-bottom: var(--space-l);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--fs-400);
+}
+
+.loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+}
+
+.formGroup {
+    text-align: left;
+}
+
+.formGroup label {
+    display: block;
+    margin-bottom: var(--space-xs);
+    font-weight: var(--font-weight-medium);
+}
+
+.errorMessage {
+    color: var(--color-error);
+    background-color: var(--color-error-bg);
+    border: var(--border-width-sm) solid var(--color-error);
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--border-radius-md);
+    text-align: center;
+}

@@ -1,0 +1,87 @@
+.dateSelector {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-s) var(--space-m);
+    margin-bottom: var(--space-l);
+}
+
+.dateInfo {
+    display: inline-grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    cursor: pointer;
+    gap: var(--space-m);
+    text-align: left;
+    padding: var(--space-xs);
+    border-radius: var(--border-radius-md);
+    transition: background-color var(--transition-duration) var(--transition-timing-function);
+}
+
+.dateInfo:hover {
+    background-color: var(--color-bg-tertiary);
+}
+
+.dayNumber {
+    font-size: var(--fs-800);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    line-height: var(--line-height-none);
+}
+
+.monthDayWeek {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: var(--space-3xs);
+    align-self: stretch;
+}
+
+.month {
+    font-size: var(--fs-500);
+    font-weight: var(--font-weight-semibold);
+    text-transform: capitalize;
+    line-height: var(--line-height-tight);
+}
+
+.dayOfWeek {
+    font-size: var(--fs-400);
+    color: var(--color-text-secondary);
+    text-transform: capitalize;
+    line-height: var(--line-height-tight);
+}
+
+.arrow {
+    --icon-container-size: var(--size-icon-container-l);
+    --icon-size: var(--size-icon-l);
+    background: none;
+    border: var(--space-0);
+    cursor: pointer;
+    color: var(--color-primary);
+    padding: var(--space-0);
+    width: var(--icon-container-size);
+    height: var(--icon-container-size);
+    border-radius: var(--border-radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-base);
+}
+
+.arrow:hover {
+    background-color: var(--color-bg-tertiary);
+}
+
+.arrow:active {
+    transform: scale(var(--transform-scale-active));
+}
+
+.arrow svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+}
+
+.dateSelector > :global(.react-datepicker-wrapper) {
+    flex-grow: 1;
+    text-align: center;
+}

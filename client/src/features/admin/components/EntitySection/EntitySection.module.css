@@ -1,0 +1,82 @@
+.section {
+    border: var(--border-width-sm) solid var(--color-border);
+    padding: var(--space-m);
+    border-radius: var(--border-radius-lg);
+    background-color: var(--color-bg-primary);
+    display: flex;
+    flex-direction: column;
+}
+
+.section h4 {
+    margin-bottom: var(--space-m);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--fs-300);
+}
+
+.listContainer {
+    flex-grow: 1;
+    background-color: var(--color-bg-secondary);
+    border: var(--border-width-sm) solid var(--color-border);
+    border-radius: var(--border-radius-md);
+    margin-bottom: var(--space-m);
+    min-height: var(--size-entity-list-min-height);
+    display: flex;
+    flex-direction: column;
+}
+
+.list {
+    overflow-y: auto;
+    max-height: var(--size-entity-list-max-height);
+}
+
+.list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-s);
+    padding: var(--space-s) var(--space-m);
+    border-bottom: var(--border-width-sm) solid var(--color-border);
+    transition: background-color var(--transition-duration) var(--transition-timing-function);
+}
+
+.list li:last-child {
+    border-bottom: none;
+}
+
+.list li:hover {
+    background-color: var(--color-bg-tertiary);
+}
+
+.emptyList {
+    margin: auto;
+    color: var(--color-text-secondary);
+}
+
+.deleteBtn {
+    --icon-size: var(--size-icon-m);
+    background: var(--color-error-bg);
+    color: var(--color-error);
+    border: var(--space-0);
+    border-radius: var(--border-radius-full);
+    width: var(--icon-size);
+    height: var(--icon-size);
+    cursor: pointer;
+    padding: var(--space-0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: var(--transition-base);
+}
+
+.deleteBtn:hover {
+    background-color: var(--color-error);
+    color: var(--color-text-on-primary);
+    transform: scale(var(--transform-scale-hover));
+}
+
+.addForm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+}

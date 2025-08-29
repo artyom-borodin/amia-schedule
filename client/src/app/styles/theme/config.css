@@ -1,0 +1,33 @@
+:root {
+    --border-radius-sm: 0.25rem;
+    --border-radius-md: 0.5rem;
+    --border-radius-lg: 0.75rem;
+    --border-radius-full: 50%;
+
+    --border-width-sm: 1px;
+    --border-width-md: 2px;
+    --border-width-lg: 3px;
+    --border-width-xl: 5px;
+
+    --focus-ring-width: 0.1875rem;
+
+    --shadow-sm: 0 2px 4px rgba(var(--color-black-rgb), 0.05);
+    --shadow-md: 0 4px 12px rgba(var(--color-black-rgb), 0.08);
+    --shadow-lg: 0 8px 24px rgba(var(--color-black-rgb), 0.1);
+
+    --transition-duration: 0.2s;
+    --transition-timing-function: ease-in-out;
+    --transition-base: all var(--transition-duration) var(--transition-timing-function);
+
+    --animation-duration-pulse: 2s;
+
+    --transform-translate-y-sm: -2px;
+    --transform-translate-y-md: -4px;
+    --transform-scale-hover: 1.05;
+    --transform-scale-active: 0.95;
+
+    --ratio-icon-inner: 0.6;
+
+    --opacity-faded: 0.8;
+    --opacity-pulse-start: 0.7;
+}

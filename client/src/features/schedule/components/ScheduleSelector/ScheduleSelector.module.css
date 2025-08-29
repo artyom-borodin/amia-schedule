@@ -1,0 +1,25 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
+}
+
+.row label {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    flex-basis: var(--layout-form-label-width);
+    flex-shrink: 0;
+}
+
+.row select {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: var(--layout-form-input-min-width);
+}

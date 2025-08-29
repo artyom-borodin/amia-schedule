@@ -1,0 +1,35 @@
+export const TARGET_TYPE = {
+    GROUP: 'group',
+    TEACHER: 'teacher',
+};
+
+export const API_HEADERS = {
+    ACCESS_KEY: 'x-access-key',
+    CONTENT_TYPE: 'Content-Type',
+};
+
+export const CONTENT_TYPES = {
+    MULTIPART_FORM_DATA: 'multipart/form-data',
+};
+
+export const API_ENDPOINTS = {
+    FACULTIES: '/faculties',
+    COURSES: '/courses',
+    GROUPS: '/groups',
+    DEPARTMENTS: '/departments',
+    TEACHERS: '/teachers',
+    SCHEDULE: '/schedule',
+
+    ADMIN_LOGIN: '/auth/login',
+    ADMIN_FACULTIES: '/faculties',
+    ADMIN_COURSES: '/courses',
+    ADMIN_DEPARTMENTS: '/departments',
+    ADMIN_SYNC_STUDENT_SCHEDULE: '/schedules/sync-student',
+    ADMIN_UPLOAD_TEACHER_SCHEDULE: '/schedules/upload-teacher',
+    ADMIN_COURSE_SCHEDULE_META: (courseId) => `/courses/${courseId}/schedule-meta`,
+    ADMIN_DEPARTMENT_SCHEDULE_META: (departmentId) => `/departments/${departmentId}/schedule-meta`,
+    ADMINS: '/admins',
+    ADMIN_PERMISSIONS: (id) => `/admins/${id}/permissions`,
+    ADMIN_ENTITY: (entityType, id) => `/${entityType}/${id}`,
+    ADMIN_BY_ID: (id) => `/admins/${id}`,
+};

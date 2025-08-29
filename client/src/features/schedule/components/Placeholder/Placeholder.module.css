@@ -1,0 +1,13 @@
+.placeholder {
+    text-align: center;
+    color: var(--color-text-secondary);
+    border: var(--border-width-md) dashed var(--color-border);
+    padding: var(--space-xl) var(--space-l);
+    background: var(--color-bg-secondary);
+    border-radius: var(--border-radius-lg);
+}
+
+.placeholder p {
+    margin: var(--space-0);
+    font-size: var(--fs-300);
+}
