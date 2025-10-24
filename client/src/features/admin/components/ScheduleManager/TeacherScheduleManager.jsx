@@ -1,45 +1,53 @@
 import React, { useState, useEffect } from 'react';
 import { adminApi, publicApi } from '../../../../app/services/api';
 import { useScheduleManager } from '../../hooks/useScheduleManager';
-import { SCHEDULE_UPLOAD_MESSAGES } from '../../constants/messages';
+import { SCHEDULE_SYNC_MESSAGES } from '../../constants/messages';
 import { SCHEDULE_MANAGER_TEXTS, TEACHER_SCHEDULE_MANAGER_TEXTS, MANAGE_STRUCTURE_TEXTS } from '../../constants/componentTexts';
 import { formatDateTimeForDisplay } from '../../../../app/utils/dateUtils';
-import FileInput from '../../../../components/FileInput/FileInput';
+import AutoSyncToggle from '../AutoSyncToggle/AutoSyncToggle';
 import styles from './ScheduleManager.module.css';
 
 const TeacherScheduleManager = () => {
     const [departments, setDepartments] = useState([]);
     const [selectedDepartment, setSelectedDepartment] = useState('');
-    const [selectedFile, setSelectedFile] = useState(null);
+    const [scheduleUrl, setScheduleUrl] = useState('');
+    const [autoSync, setAutoSync] = useState(false);
 
     const { lastUpdated, isLoading, message, handleFormSubmit } = useScheduleManager(
         selectedDepartment,
         adminApi.getDepartmentScheduleMeta,
-        SCHEDULE_UPLOAD_MESSAGES,
-        SCHEDULE_UPLOAD_MESSAGES
+        SCHEDULE_SYNC_MESSAGES,
+        SCHEDULE_SYNC_MESSAGES
     );
 
     useEffect(() => {
         publicApi.getDepartments().then(res => setDepartments(res.data.data));
     }, []);
 
-    const handleFileChange = (file) => {
-        setSelectedFile(file);
-    };
-
-    const handleClearFile = () => {
-        setSelectedFile(null);
-    };
+    useEffect(() => {
+        if (selectedDepartment) {
+            adminApi.getScheduleUrl('department', selectedDepartment)
+                .then(res => {
+                    setScheduleUrl(res.data.data.url || '');
+                    setAutoSync(res.data.data.isEnabled || false);
+                })
+                .catch(() => {
+                    setScheduleUrl('');
+                    setAutoSync(false);
+                });
+        } else {
+            setScheduleUrl('');
+            setAutoSync(false);
+        }
+    }, [selectedDepartment]);
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        const submitAction = () => adminApi.uploadTeacherSchedule(selectedDepartment, selectedFile);
-        handleFormSubmit(submitAction).then(() => {
-            setSelectedFile(null);
-        });
+        const submitAction = () => adminApi.syncTeacherSchedule(selectedDepartment, scheduleUrl, autoSync);
+        handleFormSubmit(submitAction);
     };
 
-    const isSubmitDisabled = !selectedDepartment || !selectedFile || isLoading;
+    const isSubmitDisabled = !selectedDepartment || !scheduleUrl || isLoading;
 
     return (
         <div className={styles.container}>
@@ -58,19 +66,25 @@ const TeacherScheduleManager = () => {
                     </p>
                 )}
                 <div className={styles.formGroup}>
-                    <label>{TEACHER_SCHEDULE_MANAGER_TEXTS.FILE_LABEL}</label>
-                    <p className={styles.hint}>{TEACHER_SCHEDULE_MANAGER_TEXTS.FILE_UPLOAD_HINT}</p>
-                    <FileInput
-                        selectedFile={selectedFile}
-                        onChange={handleFileChange}
-                        onClear={handleClearFile}
-                        label={TEACHER_SCHEDULE_MANAGER_TEXTS.FILE_INPUT_LABEL}
-                        accept=".xlsx, .xls"
+                    <label>{TEACHER_SCHEDULE_MANAGER_TEXTS.URL_LABEL}</label>
+                    <input
+                        type="url"
+                        value={scheduleUrl}
+                        onChange={e => setScheduleUrl(e.target.value)}
+                        placeholder={TEACHER_SCHEDULE_MANAGER_TEXTS.URL_PLACEHOLDER}
                         disabled={isLoading}
+                        required
                     />
                 </div>
+
+                <AutoSyncToggle
+                    isChecked={autoSync}
+                    onChange={e => setAutoSync(e.target.checked)}
+                    isDisabled={isLoading}
+                />
+
                 <button type="submit" disabled={isSubmitDisabled} className="primary">
-                    {isLoading ? SCHEDULE_MANAGER_TEXTS.UPLOAD_IN_PROGRESS : SCHEDULE_MANAGER_TEXTS.UPLOAD_DEFAULT}
+                    {isLoading ? SCHEDULE_MANAGER_TEXTS.SYNC_IN_PROGRESS : SCHEDULE_MANAGER_TEXTS.SYNC_DEFAULT}
                 </button>
             </form>
             {message.text && <pre className={`${styles.message} ${styles[message.type]}`}>{message.text}</pre>}

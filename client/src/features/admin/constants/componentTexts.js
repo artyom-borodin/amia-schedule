@@ -26,10 +26,14 @@ export const MANAGE_ADMINS_TEXTS = {
     MAIN_TITLE: 'Управление администраторами',
     CREATE_BUTTON: 'Создать админа',
     LIST_TITLE: 'Список админов',
-    EDITOR_TITLE: 'Редактор прав',
-    EDITING_LABEL: 'Редактирование прав для админа с ID:',
-    SAVE_BUTTON: 'Сохранить права',
-    PLACEHOLDER: 'Выберите администратора из списка для редактирования его прав',
+    EDITOR_TITLE: 'Редактор админа',
+    EDITING_LABEL: 'Редактирование админа с ключом:',
+    SAVE_BUTTON: 'Сохранить изменения',
+    PLACEHOLDER: 'Выберите администратора из списка для редактирования',
+    DESCRIPTION_LABEL: 'Описание:',
+    DESCRIPTION_PLACEHOLDER: 'например, Админ кафедры философии',
+    PERMISSIONS_TITLE: 'Права доступа:',
+    NO_DESCRIPTION: 'Без описания',
 };
 
 export const MANAGE_STRUCTURE_TEXTS = {
@@ -51,10 +55,10 @@ export const MANAGE_STRUCTURE_TEXTS = {
 export const SCHEDULE_MANAGER_TEXTS = {
     SYNC_IN_PROGRESS: 'Синхронизация...',
     SYNC_DEFAULT: 'Синхронизировать',
-    UPLOAD_IN_PROGRESS: 'Обработка...',
-    UPLOAD_DEFAULT: 'Загрузить и обработать',
     LAST_UPDATED_LABEL: 'Последнее обновление:',
     NEVER_UPDATED: 'никогда',
+    AUTO_SYNC_LABEL: 'Включить автоматическую синхронизацию',
+    AUTO_SYNC_HINT: 'Если включено, сервер будет проверять файл по URL на наличие изменений каждые 7 минут и обновлять расписание автоматически. После включения, чтобы применить изменения нажмите "Синхронизировать"',
 };
 
 export const STUDENT_SCHEDULE_MANAGER_TEXTS = {
@@ -68,9 +72,8 @@ export const STUDENT_SCHEDULE_MANAGER_TEXTS = {
 export const TEACHER_SCHEDULE_MANAGER_TEXTS = {
     TITLE: 'Расписание преподавателей',
     DEPARTMENT_LABEL: 'Кафедра:',
-    FILE_LABEL: 'Excel файл:',
-    FILE_INPUT_LABEL: 'Выберите файл',
-    FILE_UPLOAD_HINT: 'Пожалуйста, прежде чем загрузить файл, пересохраните его в формат .xlsx, иначе возникнет ошибка',
+    URL_LABEL: 'URL к Excel файлу:',
+    URL_PLACEHOLDER: 'https://example.com/schedule.xlsx',
 };
 
 export const UPLOAD_SCHEDULE_TEXTS = {

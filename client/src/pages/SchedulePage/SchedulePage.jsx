@@ -3,13 +3,16 @@ import { useLocalStorage } from '../../app/hooks/useLocalStorage';
 import { SCHEDULE_SETTINGS_KEY } from '../../app/constants/storageKeys';
 import { TARGET_TYPE } from '../../app/constants/apiConstants';
 import { SCHEDULE_TYPES } from '../../features/schedule/constants/scheduleTypes';
+import { VIEW_MODES } from '../../features/schedule/constants/viewModes';
 import { SCHEDULE_MESSAGES } from '../../features/schedule/constants/messages';
 import { publicApi } from '../../app/services/api';
 import Settings from '../../features/schedule/components/Settings/Settings';
-import DateSelector from '../../features/schedule/components/DateSelector/DateSelector';
+import NavigationControls from '../../features/schedule/components/DateSelector/DateSelector';
+import ViewModeToggle from '../../features/schedule/components/ViewModeToggle/ViewModeToggle';
 import ScheduleView from '../../features/schedule/components/ScheduleView/ScheduleView';
 import Placeholder from '../../features/schedule/components/Placeholder/Placeholder';
 import ScheduleMetaInfo from '../../features/schedule/components/ScheduleMetaInfo/ScheduleMetaInfo';
+import styles from './SchedulePage.module.css';
 
 const DEFAULT_SETTINGS = {
     type: SCHEDULE_TYPES.STUDENT,
@@ -18,6 +21,7 @@ const DEFAULT_SETTINGS = {
     groupId: null,
     departmentId: null,
     teacherId: null,
+    viewMode: VIEW_MODES.DAY,
 };
 
 function SchedulePage() {
@@ -28,6 +32,12 @@ function SchedulePage() {
     const [lastUpdated, setLastUpdated] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
+
+    useEffect(() => {
+        if (!settings.viewMode) {
+            setSettings(prev => ({ ...prev, viewMode: VIEW_MODES.DAY }));
+        }
+    }, [settings.viewMode, setSettings]);
 
     const getScheduleTarget = () => {
         if (settings.type === SCHEDULE_TYPES.STUDENT && settings.groupId) {
@@ -53,7 +63,12 @@ function SchedulePage() {
             setIsLoading(true);
             setError('');
             try {
-                const res = await publicApi.getSchedule(scheduleTarget.targetType, scheduleTarget.targetId, currentDate);
+                const res = await publicApi.getSchedule(
+                    scheduleTarget.targetType,
+                    scheduleTarget.targetId,
+                    currentDate,
+                    settings.viewMode
+                );
                 setScheduleData(res.data.data.schedule);
                 setLastUpdated(res.data.data.lastUpdated);
             } catch (err) {
@@ -67,12 +82,26 @@ function SchedulePage() {
         };
 
         fetchSchedule();
-    }, [scheduleTarget?.targetId, scheduleTarget?.targetType, currentDate]);
+    }, [scheduleTarget?.targetId, scheduleTarget?.targetType, currentDate, settings.viewMode]);
+
+    const handleViewModeChange = (newMode) => {
+        setSettings(prev => ({ ...prev, viewMode: newMode }));
+    };
 
     return (
         <>
             <Settings settings={settings} setSettings={setSettings} />
-            <DateSelector currentDate={currentDate} setCurrentDate={setCurrentDate} />
+            <div className={styles.controlsContainer}>
+                <NavigationControls
+                    currentDate={currentDate}
+                    setCurrentDate={setCurrentDate}
+                    viewMode={settings.viewMode}
+                />
+                <ViewModeToggle
+                    currentMode={settings.viewMode}
+                    onModeChange={handleViewModeChange}
+                />
+            </div>
             {scheduleTarget ? (
                 <>
                     <ScheduleMetaInfo lastUpdated={lastUpdated} />
@@ -81,6 +110,7 @@ function SchedulePage() {
                         isLoading={isLoading}
                         error={error}
                         currentDate={currentDate}
+                        viewMode={settings.viewMode}
                     />
                 </>
             ) : (

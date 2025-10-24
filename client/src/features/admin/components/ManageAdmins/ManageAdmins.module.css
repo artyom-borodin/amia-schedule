@@ -25,10 +25,15 @@
     background-color: var(--color-bg-primary);
 }
 
-.listPanel h4, .editorPanel h4 {
+.listPanel h4, .editorPanel h4, .editorPanel h5 {
     margin-top: var(--space-0);
     margin-bottom: var(--space-m);
     font-size: var(--fs-400);
+}
+
+.editorPanel h5 {
+    font-size: var(--fs-300);
+    margin-top: var(--space-l);
 }
 
 .listPanel ul {
@@ -61,12 +66,29 @@
     border-color: var(--color-primary);
 }
 
-.listPanel li code {
+.adminInfo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    overflow: hidden;
+}
+
+.adminId {
     font-family: var(--font-family-code);
-    background-color: var(--color-overlay-dark);
-    padding: var(--space-3xs) var(--space-2xs);
-    border-radius: var(--border-radius-sm);
-    word-break: break-all;
+    font-size: var(--fs-100);
+    color: var(--color-text-secondary);
+}
+
+.selected .adminId {
+    color: var(--color-text-on-primary);
+    opacity: var(--opacity-faded);
+}
+
+.adminDescription {
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .deleteBtn {
@@ -96,6 +118,17 @@
 }
 .selected .deleteBtn:hover {
     background-color: var(--color-overlay-light);
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-l);
+}
+
+.formGroup label {
+    font-weight: var(--font-weight-medium);
 }
 
 .permissionsGrid {

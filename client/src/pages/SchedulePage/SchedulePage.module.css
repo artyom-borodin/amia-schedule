@@ -1,0 +1,6 @@
+.controlsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    margin-bottom: var(--space-m);
+}

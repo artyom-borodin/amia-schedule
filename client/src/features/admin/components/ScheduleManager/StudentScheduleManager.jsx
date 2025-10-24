@@ -4,6 +4,7 @@ import { useScheduleManager } from '../../hooks/useScheduleManager';
 import { SCHEDULE_SYNC_MESSAGES } from '../../constants/messages';
 import { SCHEDULE_MANAGER_TEXTS, STUDENT_SCHEDULE_MANAGER_TEXTS, MANAGE_STRUCTURE_TEXTS } from '../../constants/componentTexts';
 import { formatDateTimeForDisplay } from '../../../../app/utils/dateUtils';
+import AutoSyncToggle from '../AutoSyncToggle/AutoSyncToggle';
 import styles from './ScheduleManager.module.css';
 
 const StudentScheduleManager = () => {
@@ -12,6 +13,7 @@ const StudentScheduleManager = () => {
     const [selectedFaculty, setSelectedFaculty] = useState('');
     const [selectedCourse, setSelectedCourse] = useState('');
     const [scheduleUrl, setScheduleUrl] = useState('');
+    const [autoSync, setAutoSync] = useState(false);
 
     const { lastUpdated, isLoading, message, handleFormSubmit } = useScheduleManager(
         selectedCourse,
@@ -33,9 +35,26 @@ const StudentScheduleManager = () => {
         }
     }, [selectedFaculty]);
 
+    useEffect(() => {
+        if (selectedCourse) {
+            adminApi.getScheduleUrl('course', selectedCourse)
+                .then(res => {
+                    setScheduleUrl(res.data.data.url || '');
+                    setAutoSync(res.data.data.isEnabled || false);
+                })
+                .catch(() => {
+                    setScheduleUrl('');
+                    setAutoSync(false);
+                });
+        } else {
+            setScheduleUrl('');
+            setAutoSync(false);
+        }
+    }, [selectedCourse]);
+
     const handleSubmit = (e) => {
         e.preventDefault();
-        const submitAction = () => adminApi.syncStudentSchedule(selectedFaculty, selectedCourse, scheduleUrl);
+        const submitAction = () => adminApi.syncStudentSchedule(selectedFaculty, selectedCourse, scheduleUrl, autoSync);
         handleFormSubmit(submitAction);
     };
 
@@ -75,6 +94,13 @@ const StudentScheduleManager = () => {
                         required
                     />
                 </div>
+                
+                <AutoSyncToggle
+                    isChecked={autoSync}
+                    onChange={e => setAutoSync(e.target.checked)}
+                    isDisabled={isLoading}
+                />
+
                 <button type="submit" disabled={isSubmitDisabled} className="primary">
                     {isLoading ? SCHEDULE_MANAGER_TEXTS.SYNC_IN_PROGRESS : SCHEDULE_MANAGER_TEXTS.SYNC_DEFAULT}
                 </button>

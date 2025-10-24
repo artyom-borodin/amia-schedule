@@ -3,7 +3,6 @@
     justify-content: space-between;
     align-items: center;
     padding: var(--space-s) var(--space-m);
-    margin-bottom: var(--space-l);
 }
 
 .dateInfo {
@@ -49,6 +48,15 @@
     color: var(--color-text-secondary);
     text-transform: capitalize;
     line-height: var(--line-height-tight);
+}
+
+.weekRange {
+    grid-column: 1 / -1;
+    font-size: var(--fs-600);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    padding: var(--space-s) var(--space-m);
+    white-space: nowrap;
 }
 
 .arrow {

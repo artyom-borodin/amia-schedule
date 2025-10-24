@@ -10,6 +10,7 @@ const ManageAdmins = () => {
     const [admins, setAdmins] = useState([]);
     const [selectedAdmin, setSelectedAdmin] = useState(null);
     const [permissions, setPermissions] = useState(new Set());
+    const [description, setDescription] = useState('');
 
     const fetchAdmins = useCallback(async () => {
         try {
@@ -50,6 +51,7 @@ const ManageAdmins = () => {
 
     const handleSelectAdmin = async (admin) => {
         setSelectedAdmin(admin);
+        setDescription(admin.description || '');
         try {
             const res = await adminApi.getAdminPermissions(admin.id);
             setPermissions(new Set(res.data.data));
@@ -64,12 +66,19 @@ const ManageAdmins = () => {
         setPermissions(newPermissions);
     };
 
-    const handleSavePermissions = async () => {
+    const handleSave = async () => {
+        if (!selectedAdmin) return;
         try {
             await adminApi.updateAdminPermissions(selectedAdmin.id, Array.from(permissions));
-            alert(ALERT_MESSAGES.PERMISSIONS_SAVE_SUCCESS);
+            await adminApi.updateAdmin(selectedAdmin.id, description);
+            
+            setAdmins(admins.map(admin => 
+                admin.id === selectedAdmin.id ? { ...admin, description } : admin
+            ));
+
+            alert(ALERT_MESSAGES.DATA_SAVE_SUCCESS);
         } catch (error) {
-            alert(ALERT_MESSAGES.PERMISSIONS_SAVE_FAILED);
+            alert(ALERT_MESSAGES.DATA_SAVE_FAILED);
         }
     };
 
@@ -89,7 +98,10 @@ const ManageAdmins = () => {
                                 className={selectedAdmin?.id === admin.id ? styles.selected : ''}
                                 onClick={() => handleSelectAdmin(admin)}
                             >
-                                <span><code>{admin.accessKey}</code></span>
+                                <div className={styles.adminInfo}>
+                                    <span className={styles.adminId}>ID: {admin.id}</span>
+                                    <span className={styles.adminDescription}>{admin.description || MANAGE_ADMINS_TEXTS.NO_DESCRIPTION}</span>
+                                </div>
                                 <button onClick={(e) => { e.stopPropagation(); handleDeleteAdmin(admin.id); }} className={styles.deleteBtn}>
                                     <CloseIcon />
                                 </button>
@@ -101,7 +113,20 @@ const ManageAdmins = () => {
                     <h4>{MANAGE_ADMINS_TEXTS.EDITOR_TITLE}</h4>
                     {selectedAdmin ? (
                         <div>
-                            <p>{MANAGE_ADMINS_TEXTS.EDITING_LABEL} <strong>{selectedAdmin.id}</strong></p>
+                            <p>{MANAGE_ADMINS_TEXTS.EDITING_LABEL} <strong>{selectedAdmin.accessKey}</strong></p>
+                            
+                            <div className={styles.formGroup}>
+                                <label htmlFor="admin-description">{MANAGE_ADMINS_TEXTS.DESCRIPTION_LABEL}</label>
+                                <input
+                                    id="admin-description"
+                                    type="text"
+                                    value={description}
+                                    onChange={(e) => setDescription(e.target.value)}
+                                    placeholder={MANAGE_ADMINS_TEXTS.DESCRIPTION_PLACEHOLDER}
+                                />
+                            </div>
+
+                            <h5>{MANAGE_ADMINS_TEXTS.PERMISSIONS_TITLE}</h5>
                             <div className={styles.permissionsGrid}>
                                 {ALL_PERMISSIONS.map(p => (
                                     <label key={p} className={styles.permissionLabel}>
@@ -114,7 +139,7 @@ const ManageAdmins = () => {
                                     </label>
                                 ))}
                             </div>
-                            <button onClick={handleSavePermissions} className="primary">{MANAGE_ADMINS_TEXTS.SAVE_BUTTON}</button>
+                            <button onClick={handleSave} className="primary">{MANAGE_ADMINS_TEXTS.SAVE_BUTTON}</button>
                         </div>
                     ) : (
                         <p className={styles.placeholder}>{MANAGE_ADMINS_TEXTS.PLACEHOLDER}</p>

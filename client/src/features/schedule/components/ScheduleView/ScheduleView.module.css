@@ -19,3 +19,25 @@
     background-color: var(--color-error-bg);
     color: var(--color-error);
 }
+
+.weekContainer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+}
+
+.daySection {
+    background: var(--color-bg-secondary);
+    border-radius: var(--border-radius-lg);
+    padding: var(--space-m);
+    box-shadow: var(--shadow-sm);
+}
+
+.dayHeader {
+    font-size: var(--fs-500);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-m);
+    padding-bottom: var(--space-s);
+    border-bottom: var(--border-width-sm) solid var(--color-border);
+    text-transform: capitalize;
+}

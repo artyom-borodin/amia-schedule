@@ -65,14 +65,10 @@ router.get('/teachers', (req, res) => {
 });
 
 router.get('/schedule', (req, res) => {
-    const { targetType, targetId, date } = req.query;
-    if (!targetType || !targetId || !date) {
-        return res.status(400).json({ error: 'targetType, targetId, and date are required' });
+    const { targetType, targetId, date, startDate, endDate } = req.query;
+    if (!targetType || !targetId || (!date && (!startDate || !endDate))) {
+        return res.status(400).json({ error: 'targetType, targetId, and date (or startDate/endDate) are required' });
     }
-
-    const [year, month, day] = date.split('-');
-    const lookupDateStudent = `${day}.${month}.${year}`;
-    const lookupDateTeacher = date;
 
     const sql = "SELECT scheduleJson, strftime('%Y-%m-%dT%H:%M:%S.000Z', lastUpdated) as lastUpdated FROM schedules WHERE targetType = ? AND targetId = ?";
     db.get(sql, [targetType, targetId], (err, row) => {
@@ -84,14 +80,41 @@ router.get('/schedule', (req, res) => {
 
         try {
             const scheduleForTarget = JSON.parse(row.scheduleJson);
-            
-            const daySchedule = targetType === 'group' 
-                ? scheduleForTarget[lookupDateStudent]
-                : scheduleForTarget[lookupDateTeacher];
+            let scheduleResponse = null;
+
+            if (date) { // Daily view
+                const [year, month, day] = date.split('-');
+                const lookupDateStudent = `${day}.${month}.${year}`;
+                const lookupDateTeacher = date;
+                scheduleResponse = targetType === 'group' 
+                    ? scheduleForTarget[lookupDateStudent]
+                    : scheduleForTarget[lookupDateTeacher];
+            } else { // Weekly view
+                scheduleResponse = {};
+                const start = new Date(startDate);
+                const end = new Date(endDate);
+
+                for (let d = start; d <= end; d.setDate(d.getDate() + 1)) {
+                    const year = d.getFullYear();
+                    const month = String(d.getMonth() + 1).padStart(2, '0');
+                    const day = String(d.getDate()).padStart(2, '0');
+                    
+                    const lookupDateStudent = `${day}.${month}.${year}`;
+                    const lookupDateTeacher = `${year}-${month}-${day}`;
+
+                    const daySchedule = targetType === 'group'
+                        ? scheduleForTarget[lookupDateStudent]
+                        : scheduleForTarget[lookupDateTeacher];
+                    
+                    if (daySchedule && daySchedule.length > 0) {
+                        scheduleResponse[lookupDateTeacher] = daySchedule;
+                    }
+                }
+            }
 
             res.json({ 
                 data: {
-                    schedule: daySchedule || null,
+                    schedule: scheduleResponse || null,
                     lastUpdated: row.lastUpdated
                 }
             });
@@ -101,6 +124,5 @@ router.get('/schedule', (req, res) => {
         }
     });
 });
-
 
 module.exports = router;

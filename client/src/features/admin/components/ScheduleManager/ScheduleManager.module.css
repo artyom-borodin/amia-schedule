@@ -20,9 +20,23 @@
     font-weight: var(--font-weight-medium);
 }
 
+.checkboxLabel {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    font-weight: var(--font-weight-regular);
+    cursor: pointer;
+}
+
+.checkboxLabel input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--color-primary);
+}
+
 .hint {
     font-size: var(--fs-200);
     color: var(--color-text-secondary);
+    margin-top: var(--space-3xs);
     margin-bottom: var(--space-xs);
 }
 

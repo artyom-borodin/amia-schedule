@@ -1,6 +1,13 @@
 export const DATE_SELECTOR_TEXTS = {
     PREVIOUS_DAY_ARIA: 'Предыдущий день',
     NEXT_DAY_ARIA: 'Следующий день',
+    PREVIOUS_WEEK_ARIA: 'Предыдущая неделя',
+    NEXT_WEEK_ARIA: 'Следующая неделя',
+};
+
+export const VIEW_MODE_TOGGLE_TEXTS = {
+    DAY: 'На день',
+    WEEK: 'На неделю',
 };
 
 export const SCHEDULE_SELECTOR_TEXTS = {

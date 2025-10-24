@@ -22,3 +22,34 @@ export const formatDateTimeForDisplay = (isoString) => {
         return null;
     }
 };
+
+export const getWeekRange = (date) => {
+    const start = new Date(date);
+    const day = start.getDay();
+    const diff = start.getDate() - day + (day === 0 ? -6 : 1);
+    start.setDate(diff);
+
+    const end = new Date(start);
+    end.setDate(start.getDate() + 6);
+
+    return {
+        start: formatDateForApi(start),
+        end: formatDateForApi(end),
+    };
+};
+
+export const formatWeekRangeForDisplay = (date) => {
+    const start = new Date(date);
+    const day = start.getDay();
+    const diff = start.getDate() - day + (day === 0 ? -6 : 1);
+    start.setDate(diff);
+
+    const end = new Date(start);
+    end.setDate(start.getDate() + 6);
+
+    const options = { day: '2-digit', month: 'long' };
+    const startStr = start.toLocaleDateString(RU_LOCALE_STRING, options);
+    const endStr = end.toLocaleDateString(RU_LOCALE_STRING, options);
+
+    return `${startStr} - ${endStr}`;
+};

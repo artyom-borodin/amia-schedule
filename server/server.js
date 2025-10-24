@@ -4,6 +4,7 @@ const cors = require('cors');
 const path = require('path');
 const publicRoutes = require('./routes/publicRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const { startAutoSyncScheduler } = require('./services/syncService');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -25,4 +26,5 @@ if (process.env.NODE_ENV === 'production') {
 
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
+    startAutoSyncScheduler();
 });
