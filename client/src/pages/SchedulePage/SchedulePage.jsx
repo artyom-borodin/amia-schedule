@@ -32,6 +32,19 @@ function SchedulePage() {
     const [lastUpdated, setLastUpdated] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
+    const [disclaimers, setDisclaimers] = useState({ student: '', teacher: '' });
+
+    useEffect(() => {
+        const fetchDisclaimers = async () => {
+            try {
+                const res = await publicApi.getDisclaimers();
+                setDisclaimers(res.data.data);
+            } catch (err) {
+                console.error("Failed to fetch disclaimers:", err);
+            }
+        };
+        fetchDisclaimers();
+    }, []);
 
     useEffect(() => {
         if (!settings.viewMode) {
@@ -102,6 +115,12 @@ function SchedulePage() {
                     onModeChange={handleViewModeChange}
                 />
             </div>
+
+            <div className={styles.disclaimer}>
+                {settings.type === SCHEDULE_TYPES.STUDENT && disclaimers.student && <p>{disclaimers.student}</p>}
+                {settings.type === SCHEDULE_TYPES.TEACHER && disclaimers.teacher && <p>{disclaimers.teacher}</p>}
+            </div>
+
             {scheduleTarget ? (
                 <>
                     <ScheduleMetaInfo lastUpdated={lastUpdated} />

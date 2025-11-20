@@ -45,6 +45,22 @@ const db = new sqlite3.Database(DB_SOURCE, (err) => {
                               }
                           });
                       });
+                    
+                    db.run(`
+                        CREATE TABLE IF NOT EXISTS app_settings (
+                            key TEXT PRIMARY KEY,
+                            value TEXT
+                        )
+                    `, (err) => {
+                        if (err) {
+                            console.error('Error creating app_settings table:', err.message);
+                        } else {
+                            const stmt = db.prepare("INSERT OR IGNORE INTO app_settings (key, value) VALUES (?, ?)");
+                            stmt.run('disclaimer_student', 'расписание учебных занятий с 3 ноября 2025 года');
+                            stmt.run('disclaimer_teacher', 'Удобное расписание носит справочный характер, пожалуйста, обязательно сверяйтесь с утвержденным расписанием');
+                            stmt.finalize();
+                        }
+                    });
                 });
 
                 const superAdminKey = process.env.SUPER_ADMIN_KEY;

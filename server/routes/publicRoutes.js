@@ -2,6 +2,20 @@ const express = require('express');
 const router = express.Router();
 const db = require('../database/database');
 
+router.get('/settings/disclaimers', (req, res) => {
+    db.all("SELECT key, value FROM app_settings WHERE key LIKE 'disclaimer_%'", [], (err, rows) => {
+        if (err) return res.status(500).json({ error: err.message });
+        
+        const settings = rows.reduce((acc, row) => {
+            const simpleKey = row.key.replace('disclaimer_', '');
+            acc[simpleKey] = row.value;
+            return acc;
+        }, {});
+
+        res.json({ data: settings });
+    });
+});
+
 router.get('/faculties', (req, res) => {
     db.all("SELECT * FROM faculties ORDER BY name", [], (err, rows) => {
         if (err) return res.status(500).json({ error: err.message });

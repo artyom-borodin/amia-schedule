@@ -4,6 +4,7 @@ const xlsx = require('xlsx');
 const axios = require('axios');
 const { processAndSaveSchedule } = require('./scheduleService');
 const API_MESSAGES = require('../constants/apiMessages');
+const { convertAndReadWorkbook } = require('../utils/converter');
 
 exports.loginAdmin = (req, res) => {
     const { accessKey } = req.body;
@@ -98,7 +99,8 @@ exports.updateAdminPermissions = (req, res) => {
 
     const validPermissions = [
         'MANAGE_FACULTIES', 'MANAGE_COURSES',
-        'MANAGE_DEPARTMENTS', 'UPLOAD_SCHEDULE'
+        'MANAGE_DEPARTMENTS', 'UPLOAD_SCHEDULE',
+        'MANAGE_SETTINGS'
     ];
     const arePermissionsValid = permissions.every(p => validPermissions.includes(p));
     if (!arePermissionsValid) {
@@ -216,7 +218,7 @@ exports.syncTeacherSchedule = async (req, res) => {
         await upsertSyncSource('department', departmentId, url, autoSyncEnabled);
 
         const response = await axios.get(url, { responseType: 'arraybuffer' });
-        const workbook = xlsx.read(response.data, { type: 'buffer', cellDates: true });
+        const workbook =  await convertAndReadWorkbook(response.data)
         
         const result = await processAndSaveSchedule(workbook, departmentId, 'teacher');
         res.status(200).json(result);
@@ -271,6 +273,31 @@ exports.getScheduleUrl = (req, res) => {
                 url: row?.url || null,
                 isEnabled: row ? !!row.isEnabled : false
             }
+        });
+    });
+};
+
+exports.updateDisclaimers = (req, res) => {
+    const { student, teacher } = req.body;
+
+    if (typeof student === 'undefined' || typeof teacher === 'undefined') {
+        return res.status(400).json({ error: 'Both student and teacher disclaimers are required.' });
+    }
+
+    db.serialize(() => {
+        db.run('BEGIN TRANSACTION');
+        
+        const sql = `INSERT OR REPLACE INTO app_settings (key, value) VALUES (?, ?)`;
+        
+        db.run(sql, ['disclaimer_student', student]);
+        db.run(sql, ['disclaimer_teacher', teacher]);
+
+        db.run('COMMIT', (err) => {
+            if (err) {
+                db.run('ROLLBACK');
+                return res.status(500).json({ error: err.message });
+            }
+            res.json({ message: 'Надписи успешно обновлены!' });
         });
     });
 };

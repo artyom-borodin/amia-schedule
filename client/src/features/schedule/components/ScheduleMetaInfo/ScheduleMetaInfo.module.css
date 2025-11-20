@@ -1,15 +1,11 @@
 .metaInfo {
     text-align: center;
     margin-bottom: var(--space-m);
-    padding: var(--space-xs) var(--space-s);
-    background-color: var(--color-info-bg);
-    border-radius: var(--border-radius-md);
-    border: var(--border-width-sm) solid var(--color-info);
 }
 
 .metaInfo p {
     margin: 0;
-    color: var(--color-info);
+    color: var(--color-text-secondary);
     font-size: var(--fs-200);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-regular);
 }

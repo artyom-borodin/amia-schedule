@@ -33,4 +33,6 @@ export const API_ENDPOINTS = {
     ADMIN_PERMISSIONS: (id) => `/admins/${id}/permissions`,
     ADMIN_ENTITY: (entityType, id) => `/${entityType}/${id}`,
     ADMIN_BY_ID: (id) => `/admins/${id}`,
+    SETTINGS_DISCLAIMERS: '/settings/disclaimers',
+    ADMIN_SETTINGS_DISCLAIMERS: '/settings/disclaimers',
 };

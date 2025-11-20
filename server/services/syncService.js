@@ -1,6 +1,6 @@
 const db = require('../database/database');
 const axios = require('axios');
-const xlsx = require('xlsx');
+const { convertAndReadWorkbook } = require('../utils/converter.js');
 const { processAndSaveSchedule } = require('./scheduleService');
 
 const SYNC_INTERVAL_MS = 1000 * 60 * 7;
@@ -47,8 +47,8 @@ const checkAndSyncSource = async (source) => {
 
         console.log(`[Sync] Source ${source.id} has changed. Processing new file.`);
         
-        const workbook = xlsx.read(response.data, { type: 'buffer', cellDates: true });
-        
+        const workbook =  await convertAndReadWorkbook(response.data)
+                
         const contextId = source.targetId;
         const scheduleType = source.type === 'course' ? 'student' : 'teacher';
 

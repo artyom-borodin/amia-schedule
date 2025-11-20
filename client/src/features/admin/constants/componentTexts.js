@@ -7,6 +7,7 @@ export const ADMIN_DASHBOARD_TEXTS = {
 export const DASHBOARD_TABS_TEXTS = {
     STRUCTURE: 'Управление структурой',
     SCHEDULES: 'Загрузка расписаний',
+    SETTINGS: 'Настройки',
     ADMINS: 'Управление админами',
 };
 

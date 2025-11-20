@@ -33,6 +33,7 @@ export const publicApi = {
 
         return publicApiClient.get(`${API_ENDPOINTS.SCHEDULE}?${params}`);
     },
+    getDisclaimers: () => publicApiClient.get(API_ENDPOINTS.SETTINGS_DISCLAIMERS),
 };
 
 const adminApiClient = axios.create({
@@ -98,4 +99,5 @@ export const adminApi = {
     updateAdmin: (id, description) => adminApiClient.put(API_ENDPOINTS.ADMIN_BY_ID(id), { description }),
     getAdminPermissions: (id) => adminApiClient.get(API_ENDPOINTS.ADMIN_PERMISSIONS(id)),
     updateAdminPermissions: (id, permissions) => adminApiClient.put(API_ENDPOINTS.ADMIN_PERMISSIONS(id), { permissions }),
+    updateDisclaimers: (disclaimers) => adminApiClient.put(API_ENDPOINTS.ADMIN_SETTINGS_DISCLAIMERS, disclaimers),
 };

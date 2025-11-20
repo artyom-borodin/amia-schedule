@@ -12,10 +12,23 @@ class TeacherParser {
             '18.45-20.05',
             '20.20-21.40'
         ];
+        this.CPK_TIME_RANGES = [
+            '8.40-10.00',
+            '10.15-11.35',
+            '11.50-13.10',
+            '14.30-15.50',
+            '16.05-17.25',
+            '17.40-19.00',
+            '19.15-20.35',
+            '20.50-22.10'
+        ];
     }
 
-    getTimeByPairNumber(pairNumber) {
-        return this.TIME_RANGES[pairNumber - 1] || null;
+    getTimeByPairNumber(pairNumber, content = '') {
+        const timeRanges = (content || '').toUpperCase().includes('ЦПК')
+            ? this.CPK_TIME_RANGES
+            : this.TIME_RANGES;
+        return timeRanges[pairNumber - 1] || null;
     }
 
     parse(workbook) {
@@ -79,7 +92,7 @@ class TeacherParser {
                         const pairNum = pairNumbers.get(c);
                         
                         if (date && pairNum) {
-                            const time = this.getTimeByPairNumber(pairNum);
+                            const time = this.getTimeByPairNumber(pairNum, value);
                             if (!time) continue;
 
                             if (!finalSchedule[teacherName]) {

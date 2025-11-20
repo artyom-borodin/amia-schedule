@@ -16,7 +16,8 @@ const PERMISSIONS = {
     faculties: 'MANAGE_FACULTIES',
     courses: 'MANAGE_COURSES',
     departments: 'MANAGE_DEPARTMENTS',
-    schedules: 'UPLOAD_SCHEDULE'
+    schedules: 'UPLOAD_SCHEDULE',
+    settings: 'MANAGE_SETTINGS'
 };
 
 router.post('/faculties', auth({ requiredPermissions: [PERMISSIONS.faculties] }), adminService.addFaculty);
@@ -33,5 +34,7 @@ router.get('/departments/:id/schedule-meta', auth(), adminService.getDepartmentS
 router.post('/schedules/sync-student', auth({ requiredPermissions: [PERMISSIONS.schedules] }), adminService.syncStudentSchedule);
 router.post('/schedules/sync-teacher', auth({ requiredPermissions: [PERMISSIONS.schedules] }), adminService.syncTeacherSchedule);
 router.get('/schedules/url/:type/:id', auth({ requiredPermissions: [PERMISSIONS.schedules] }), adminService.getScheduleUrl);
+
+router.put('/settings/disclaimers', auth({ requiredPermissions: [PERMISSIONS.settings] }), adminService.updateDisclaimers);
 
 module.exports = router;
