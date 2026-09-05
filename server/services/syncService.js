@@ -49,10 +49,7 @@ const checkAndSyncSource = async (source) => {
         
         const workbook =  await convertAndReadWorkbook(response.data)
                 
-        const contextId = source.targetId;
-        const scheduleType = source.type === 'course' ? 'student' : 'teacher';
-
-        const result = await processAndSaveSchedule(workbook, contextId, scheduleType);
+        const result = await processAndSaveSchedule(workbook, source.targetId);
 
         updateSyncSource(source.id, {
             lastCheckedAt: new Date().toISOString(),
@@ -76,7 +73,7 @@ const checkAndSyncSource = async (source) => {
 
 const checkAllSources = async () => {
     console.log('[Sync] Starting periodic check for all enabled sources...');
-    db.all('SELECT * FROM schedule_sync_sources WHERE isEnabled = 1', [], async (err, sources) => {
+    db.all("SELECT * FROM schedule_sync_sources WHERE isEnabled = 1 AND type = 'department'", [], async (err, sources) => {
         if (err) {
             console.error('[Sync] Failed to retrieve sync sources from DB:', err);
             return;

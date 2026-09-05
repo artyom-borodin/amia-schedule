@@ -78,8 +78,8 @@ export const adminApi = {
     addDepartment: (name) => adminApiClient.post(API_ENDPOINTS.ADMIN_DEPARTMENTS, { name }),
     deleteEntity: (entityType, id) => adminApiClient.delete(API_ENDPOINTS.ADMIN_ENTITY(entityType, id)),
 
-    syncStudentSchedule: (facultyId, courseId, url, autoSyncEnabled) =>
-        adminApiClient.post(API_ENDPOINTS.ADMIN_SYNC_STUDENT_SCHEDULE, { facultyId, courseId, url, autoSyncEnabled }),
+    uploadStudentSchedule: (courseId, lessons) =>
+        adminApiClient.post(API_ENDPOINTS.ADMIN_UPLOAD_STUDENT_SCHEDULE, { courseId, lessons }),
 
     syncTeacherSchedule: (departmentId, url, autoSyncEnabled) =>
         adminApiClient.post(API_ENDPOINTS.ADMIN_SYNC_TEACHER_SCHEDULE, { departmentId, url, autoSyncEnabled }),

@@ -66,8 +66,15 @@ export const STUDENT_SCHEDULE_MANAGER_TEXTS = {
     TITLE: 'Расписание обучающихся',
     FACULTY_LABEL: 'Факультет:',
     COURSE_LABEL: 'Курс:',
-    URL_LABEL: 'URL к Excel файлу:',
-    URL_PLACEHOLDER: 'https://example.com/schedule.xlsx',
+    FILE_LABEL: 'JSON-файл с расписанием:',
+    FILE_HINT: 'Файл должен содержать массив занятий: группа, дата, время, предмет, тема, тип, преподаватель, аудитория.',
+    REPLACE_FILE_BUTTON: 'Выбрать другой файл',
+    STATS_GROUPS: 'Групп',
+    STATS_LESSONS: 'Занятий',
+    STATS_JOINT: 'Совмещённых',
+    PREVIEW_TITLE: 'Первые занятия из файла:',
+    UPLOAD_DEFAULT: 'Загрузить расписание',
+    UPLOAD_IN_PROGRESS: 'Загрузка...',
 };
 
 export const TEACHER_SCHEDULE_MANAGER_TEXTS = {

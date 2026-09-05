@@ -84,6 +84,12 @@ router.get('/schedule', (req, res) => {
         return res.status(400).json({ error: 'targetType, targetId, and date (or startDate/endDate) are required' });
     }
 
+    const findDaySchedule = (scheduleForTarget, isoDate) => {
+        if (scheduleForTarget[isoDate]) return scheduleForTarget[isoDate];
+        const [year, month, day] = isoDate.split('-');
+        return scheduleForTarget[`${day}.${month}.${year}`] || null;
+    };
+
     const sql = "SELECT scheduleJson, strftime('%Y-%m-%dT%H:%M:%S.000Z', lastUpdated) as lastUpdated FROM schedules WHERE targetType = ? AND targetId = ?";
     db.get(sql, [targetType, targetId], (err, row) => {
         if (err) return res.status(500).json({ error: err.message });
@@ -97,12 +103,7 @@ router.get('/schedule', (req, res) => {
             let scheduleResponse = null;
 
             if (date) { // Daily view
-                const [year, month, day] = date.split('-');
-                const lookupDateStudent = `${day}.${month}.${year}`;
-                const lookupDateTeacher = date;
-                scheduleResponse = targetType === 'group' 
-                    ? scheduleForTarget[lookupDateStudent]
-                    : scheduleForTarget[lookupDateTeacher];
+                scheduleResponse = findDaySchedule(scheduleForTarget, date);
             } else { // Weekly view
                 scheduleResponse = {};
                 const start = new Date(startDate);
@@ -112,16 +113,12 @@ router.get('/schedule', (req, res) => {
                     const year = d.getFullYear();
                     const month = String(d.getMonth() + 1).padStart(2, '0');
                     const day = String(d.getDate()).padStart(2, '0');
-                    
-                    const lookupDateStudent = `${day}.${month}.${year}`;
-                    const lookupDateTeacher = `${year}-${month}-${day}`;
 
-                    const daySchedule = targetType === 'group'
-                        ? scheduleForTarget[lookupDateStudent]
-                        : scheduleForTarget[lookupDateTeacher];
-                    
+                    const isoDate = `${year}-${month}-${day}`;
+                    const daySchedule = findDaySchedule(scheduleForTarget, isoDate);
+
                     if (daySchedule && daySchedule.length > 0) {
-                        scheduleResponse[lookupDateTeacher] = daySchedule;
+                        scheduleResponse[isoDate] = daySchedule;
                     }
                 }
             }

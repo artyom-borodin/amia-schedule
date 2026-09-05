@@ -3,6 +3,7 @@ export const DATE_SELECTOR_TEXTS = {
     NEXT_DAY_ARIA: 'Следующий день',
     PREVIOUS_WEEK_ARIA: 'Предыдущая неделя',
     NEXT_WEEK_ARIA: 'Следующая неделя',
+    TODAY_BUTTON: 'Сегодня',
 };
 
 export const VIEW_MODE_TOGGLE_TEXTS = {
@@ -32,4 +33,9 @@ export const SETTINGS_TEXTS = {
 
 export const SCHEDULE_META_TEXTS = {
     LAST_UPDATED_PREFIX: 'Расписание обновлено:',
+};
+
+export const SUBJECT_CARD_TEXTS = {
+    JOINT_LABEL: 'Совмещённая',
+    PAIR_LABEL: 'пара',
 };

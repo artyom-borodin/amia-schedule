@@ -4,10 +4,13 @@ export const SCHEDULE_SYNC_MESSAGES = {
     UNKNOWN_ERROR: 'Произошла неизвестная ошибка',
 };
 
-export const SCHEDULE_UPLOAD_MESSAGES = {
-    STARTED: 'Загрузка и обработка файла. Это может занять несколько минут...',
+export const SCHEDULE_JSON_UPLOAD_MESSAGES = {
+    STARTED: 'Загрузка и сохранение расписания...',
     ERROR_PREFIX: 'Ошибка: ',
     UNKNOWN_ERROR: 'Произошла неизвестная ошибка',
+    INVALID_JSON: 'Выбранный файл не является валидным JSON',
+    NOT_ARRAY: 'JSON должен содержать массив занятий',
+    EMPTY: 'JSON-файл не содержит занятий',
 };
 
 export const CONFIRMATION_MESSAGES = {

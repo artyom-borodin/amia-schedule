@@ -143,3 +143,26 @@
     font-weight: var(--font-weight-medium);
     align-self: flex-start;
 }
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+.joint {
+    background-color: var(--color-warning-bg);
+    color: var(--color-warning);
+}
+
+.teacher {
+    font-size: var(--fs-200);
+    color: var(--color-text-primary);
+    margin: var(--space-0);
+}
+
+.classroom {
+    font-size: var(--fs-200);
+    color: var(--color-text-secondary);
+    margin: var(--space-0);
+}

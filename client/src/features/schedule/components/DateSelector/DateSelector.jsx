@@ -61,6 +61,9 @@ const NavigationControls = ({ currentDate, setCurrentDate, viewMode }) => {
             <button className={styles.arrow} onClick={() => changeDate(step)} aria-label={nextLabel}>
                 <ChevronRightIcon />
             </button>
+            <button className={styles.today} onClick={() => setCurrentDate(new Date())}>
+                {DATE_SELECTOR_TEXTS.TODAY_BUTTON}
+            </button>
         </div>
     );
 };

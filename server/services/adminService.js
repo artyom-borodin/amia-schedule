@@ -1,8 +1,7 @@
 const db = require('../database/database');
 const crypto = require('crypto');
-const xlsx = require('xlsx');
 const axios = require('axios');
-const { processAndSaveSchedule } = require('./scheduleService');
+const { processAndSaveSchedule, saveStudentScheduleFromJson } = require('./scheduleService');
 const API_MESSAGES = require('../constants/apiMessages');
 const { convertAndReadWorkbook } = require('../utils/converter');
 
@@ -188,24 +187,18 @@ const upsertSyncSource = (type, targetId, url, isEnabled) => {
     });
 };
 
-exports.syncStudentSchedule = async (req, res) => {
-    const { courseId, url, autoSyncEnabled } = req.body;
-    if (!courseId || !url) {
-        return res.status(400).json({ error: 'courseId and url are required' });
+exports.uploadStudentSchedule = async (req, res) => {
+    const { courseId, lessons } = req.body;
+    if (!courseId || !Array.isArray(lessons)) {
+        return res.status(400).json({ error: 'courseId and lessons are required' });
     }
 
     try {
-        await upsertSyncSource('course', courseId, url, autoSyncEnabled);
-        
-        const response = await axios.get(url, { responseType: 'arraybuffer' });
-        const workbook = xlsx.read(response.data, { type: 'buffer', cellDates: true });
-        
-        const result = await processAndSaveSchedule(workbook, courseId, 'student');
+        const result = await saveStudentScheduleFromJson(courseId, lessons);
         res.status(200).json(result);
     } catch (error) {
-        console.error("Failed to download or parse student schedule:", error);
-        const errorMessage = error.message || 'Неизвестная ошибка';
-        res.status(500).json({ error: `Ошибка загрузки или обработки файла: ${errorMessage}` });
+        console.error("Failed to upload student schedule:", error);
+        res.status(500).json({ error: error.message || 'Неизвестная ошибка' });
     }
 };
 
@@ -220,7 +213,7 @@ exports.syncTeacherSchedule = async (req, res) => {
         const response = await axios.get(url, { responseType: 'arraybuffer' });
         const workbook =  await convertAndReadWorkbook(response.data)
         
-        const result = await processAndSaveSchedule(workbook, departmentId, 'teacher');
+        const result = await processAndSaveSchedule(workbook, departmentId);
         res.status(200).json(result);
     } catch (error) {
         console.error("Failed to download or parse teacher schedule:", error);
@@ -259,7 +252,7 @@ exports.getDepartmentScheduleMeta = (req, res) => {
 
 exports.getScheduleUrl = (req, res) => {
     const { type, id } = req.params;
-    if (!['course', 'department'].includes(type)) {
+    if (type !== 'department') {
         return res.status(400).json({ error: 'Invalid schedule type context' });
     }
     if (!id) {

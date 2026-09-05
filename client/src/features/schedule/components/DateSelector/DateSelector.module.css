@@ -89,6 +89,23 @@
     height: var(--icon-size);
 }
 
+.today {
+    background: none;
+    border: var(--space-0);
+    cursor: pointer;
+    color: var(--color-primary);
+    font-size: var(--fs-200);
+    font-weight: var(--font-weight-medium);
+    padding: var(--space-xs) var(--space-s);
+    border-radius: var(--border-radius-md);
+    white-space: nowrap;
+    transition: var(--transition-base);
+}
+
+.today:hover {
+    background-color: var(--color-bg-tertiary);
+}
+
 .dateSelector > :global(.react-datepicker-wrapper) {
     flex-grow: 1;
     text-align: center;

@@ -1,5 +1,4 @@
 const db = require('../database/database');
-const StudentParser = require('../parsers/studentParser');
 const TeacherParser = require('../parsers/teacherParser');
 
 const findOrCreate = (db, table, data) => {
@@ -71,8 +70,8 @@ const clearDataForContext = (db, type, contextId) => {
     });
 };
 
-exports.processAndSaveSchedule = async (workbook, contextId, type) => {
-    const parser = type === 'student' ? new StudentParser() : new TeacherParser();
+exports.processAndSaveSchedule = async (workbook, departmentId) => {
+    const parser = new TeacherParser();
     const scheduleData = parser.parse(workbook);
     const targets = Object.keys(scheduleData);
 
@@ -83,30 +82,69 @@ exports.processAndSaveSchedule = async (workbook, contextId, type) => {
     await new Promise((resolve, reject) => db.run('BEGIN TRANSACTION', err => err ? reject(err) : resolve()));
 
     try {
-        await clearDataForContext(db, type, contextId);
+        await clearDataForContext(db, 'teacher', departmentId);
 
         let successCount = 0;
-        if (type === 'student') {
-            for (const groupName of targets) {
-                const groupId = await findOrCreate(db, 'groups', { name: groupName, courseId: contextId });
-                await upsertSchedule(db, 'group', groupId, scheduleData[groupName]);
-                successCount++;
-            }
-        } else {
-            for (const teacherName of targets) {
-                const teacherId = await findOrCreate(db, 'teachers', { name: teacherName, departmentId: contextId });
-                await upsertSchedule(db, 'teacher', teacherId, scheduleData[teacherName]);
-                successCount++;
-            }
+        for (const teacherName of targets) {
+            const teacherId = await findOrCreate(db, 'teachers', { name: teacherName, departmentId });
+            await upsertSchedule(db, 'teacher', teacherId, scheduleData[teacherName]);
+            successCount++;
         }
 
         await new Promise((resolve, reject) => db.run('COMMIT', err => err ? reject(err) : resolve()));
-        
+
         return { success: true, message: `Успешно обработано и сохранено ${successCount} расписаний.` };
 
     } catch (processingError) {
         await new Promise(resolve => db.run('ROLLBACK', () => resolve()));
         console.error("Schedule processing error:", processingError);
         throw new Error(`Произошла ошибка во время обработки: ${processingError.message}. Все изменения отменены.`);
+    }
+};
+
+const toIsoDate = (rawDate) => {
+    const match = String(rawDate).match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+    return match ? `${match[3]}-${match[2]}-${match[1]}` : String(rawDate);
+};
+
+exports.saveStudentScheduleFromJson = async (courseId, lessons) => {
+    if (!Array.isArray(lessons) || lessons.length === 0) {
+        throw new Error('В JSON нет занятий для сохранения.');
+    }
+
+    const groupedSchedules = {};
+    for (const lesson of lessons) {
+        const groupName = String(lesson.group);
+        const isoDate = toIsoDate(lesson.date);
+        if (!groupedSchedules[groupName]) groupedSchedules[groupName] = {};
+        if (!groupedSchedules[groupName][isoDate]) groupedSchedules[groupName][isoDate] = [];
+        groupedSchedules[groupName][isoDate].push({
+            ...lesson,
+            group: groupName,
+            date: isoDate,
+            content: lesson.content || lesson.content_raw || lesson.subject || null,
+        });
+    }
+
+    const groupNames = Object.keys(groupedSchedules);
+
+    await new Promise((resolve, reject) => db.run('BEGIN TRANSACTION', err => err ? reject(err) : resolve()));
+
+    try {
+        await clearDataForContext(db, 'student', courseId);
+
+        for (const groupName of groupNames) {
+            const groupId = await findOrCreate(db, 'groups', { name: groupName, courseId });
+            await upsertSchedule(db, 'group', groupId, groupedSchedules[groupName]);
+        }
+
+        await new Promise((resolve, reject) => db.run('COMMIT', err => err ? reject(err) : resolve()));
+
+        return { success: true, message: `Успешно сохранено расписание для групп: ${groupNames.join(', ')}.` };
+
+    } catch (processingError) {
+        await new Promise(resolve => db.run('ROLLBACK', () => resolve()));
+        console.error("Student schedule saving error:", processingError);
+        throw new Error(`Произошла ошибка во время сохранения: ${processingError.message}. Все изменения отменены.`);
     }
 };

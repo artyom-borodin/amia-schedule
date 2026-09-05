@@ -79,3 +79,5 @@ dist
 # Server specific
 uploads/
 server/database/main.db
+
+package-lock.json

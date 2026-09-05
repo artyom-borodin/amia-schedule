@@ -31,7 +31,7 @@ router.post('/departments', auth({ requiredPermissions: [PERMISSIONS.departments
 router.delete('/departments/:id', auth({ requiredPermissions: [PERMISSIONS.departments] }), adminService.deleteEntity('departments'));
 router.get('/departments/:id/schedule-meta', auth(), adminService.getDepartmentScheduleMeta);
 
-router.post('/schedules/sync-student', auth({ requiredPermissions: [PERMISSIONS.schedules] }), adminService.syncStudentSchedule);
+router.post('/schedules/upload-student', auth({ requiredPermissions: [PERMISSIONS.schedules] }), adminService.uploadStudentSchedule);
 router.post('/schedules/sync-teacher', auth({ requiredPermissions: [PERMISSIONS.schedules] }), adminService.syncTeacherSchedule);
 router.get('/schedules/url/:type/:id', auth({ requiredPermissions: [PERMISSIONS.schedules] }), adminService.getScheduleUrl);
 

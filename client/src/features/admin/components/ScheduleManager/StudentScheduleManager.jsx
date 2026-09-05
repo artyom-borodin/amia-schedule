@@ -1,25 +1,33 @@
 import React, { useState, useEffect } from 'react';
 import { adminApi, publicApi } from '../../../../app/services/api';
 import { useScheduleManager } from '../../hooks/useScheduleManager';
-import { SCHEDULE_SYNC_MESSAGES } from '../../constants/messages';
+import { SCHEDULE_JSON_UPLOAD_MESSAGES } from '../../constants/messages';
 import { SCHEDULE_MANAGER_TEXTS, STUDENT_SCHEDULE_MANAGER_TEXTS, MANAGE_STRUCTURE_TEXTS } from '../../constants/componentTexts';
 import { formatDateTimeForDisplay } from '../../../../app/utils/dateUtils';
-import AutoSyncToggle from '../AutoSyncToggle/AutoSyncToggle';
 import styles from './ScheduleManager.module.css';
+
+const LESSON_PREVIEW_LIMIT = 3;
+
+const buildStats = (lessons) => ({
+    groups: new Set(lessons.map((lesson) => lesson.group)).size,
+    lessons: lessons.length,
+    joint: lessons.filter((lesson) => lesson.isJoint).length,
+});
 
 const StudentScheduleManager = () => {
     const [faculties, setFaculties] = useState([]);
     const [courses, setCourses] = useState([]);
     const [selectedFaculty, setSelectedFaculty] = useState('');
     const [selectedCourse, setSelectedCourse] = useState('');
-    const [scheduleUrl, setScheduleUrl] = useState('');
-    const [autoSync, setAutoSync] = useState(false);
+    const [fileName, setFileName] = useState('');
+    const [lessons, setLessons] = useState(null);
+    const [fileError, setFileError] = useState('');
 
     const { lastUpdated, isLoading, message, handleFormSubmit } = useScheduleManager(
         selectedCourse,
         adminApi.getCourseScheduleMeta,
-        SCHEDULE_SYNC_MESSAGES,
-        SCHEDULE_SYNC_MESSAGES
+        SCHEDULE_JSON_UPLOAD_MESSAGES,
+        SCHEDULE_JSON_UPLOAD_MESSAGES
     );
 
     useEffect(() => {
@@ -35,30 +43,49 @@ const StudentScheduleManager = () => {
         }
     }, [selectedFaculty]);
 
-    useEffect(() => {
-        if (selectedCourse) {
-            adminApi.getScheduleUrl('course', selectedCourse)
-                .then(res => {
-                    setScheduleUrl(res.data.data.url || '');
-                    setAutoSync(res.data.data.isEnabled || false);
-                })
-                .catch(() => {
-                    setScheduleUrl('');
-                    setAutoSync(false);
-                });
-        } else {
-            setScheduleUrl('');
-            setAutoSync(false);
-        }
-    }, [selectedCourse]);
+    const resetFile = () => {
+        setFileName('');
+        setLessons(null);
+        setFileError('');
+    };
+
+    const handleFileChange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+            try {
+                const parsed = JSON.parse(reader.result);
+                if (!Array.isArray(parsed)) {
+                    setFileError(SCHEDULE_JSON_UPLOAD_MESSAGES.NOT_ARRAY);
+                    setLessons(null);
+                    return;
+                }
+                if (parsed.length === 0) {
+                    setFileError(SCHEDULE_JSON_UPLOAD_MESSAGES.EMPTY);
+                    setLessons(null);
+                    return;
+                }
+                setFileName(file.name);
+                setLessons(parsed);
+                setFileError('');
+            } catch {
+                setFileError(SCHEDULE_JSON_UPLOAD_MESSAGES.INVALID_JSON);
+                setLessons(null);
+            }
+        };
+        reader.readAsText(file);
+    };
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        const submitAction = () => adminApi.syncStudentSchedule(selectedFaculty, selectedCourse, scheduleUrl, autoSync);
+        const submitAction = () => adminApi.uploadStudentSchedule(selectedCourse, lessons);
         handleFormSubmit(submitAction);
     };
 
-    const isSubmitDisabled = !selectedFaculty || !selectedCourse || !scheduleUrl || isLoading;
+    const isSubmitDisabled = !selectedFaculty || !selectedCourse || !lessons || isLoading;
+    const stats = lessons ? buildStats(lessons) : null;
 
     return (
         <div className={styles.container}>
@@ -84,25 +111,41 @@ const StudentScheduleManager = () => {
                     </p>
                 )}
                 <div className={styles.formGroup}>
-                    <label>{STUDENT_SCHEDULE_MANAGER_TEXTS.URL_LABEL}</label>
+                    <label>{STUDENT_SCHEDULE_MANAGER_TEXTS.FILE_LABEL}</label>
                     <input
-                        type="url"
-                        value={scheduleUrl}
-                        onChange={e => setScheduleUrl(e.target.value)}
-                        placeholder={STUDENT_SCHEDULE_MANAGER_TEXTS.URL_PLACEHOLDER}
+                        type="file"
+                        accept=".json,application/json"
+                        onChange={handleFileChange}
                         disabled={isLoading}
-                        required
+                        required={!lessons}
                     />
+                    <p className={styles.hint}>{STUDENT_SCHEDULE_MANAGER_TEXTS.FILE_HINT}</p>
                 </div>
-                
-                <AutoSyncToggle
-                    isChecked={autoSync}
-                    onChange={e => setAutoSync(e.target.checked)}
-                    isDisabled={isLoading}
-                />
+
+                {fileError && <pre className={`${styles.message} ${styles.error}`}>{fileError}</pre>}
+
+                {lessons && (
+                    <div className={styles.metaInfo}>
+                        {fileName} — {STUDENT_SCHEDULE_MANAGER_TEXTS.STATS_GROUPS}: {stats.groups},{' '}
+                        {STUDENT_SCHEDULE_MANAGER_TEXTS.STATS_LESSONS}: {stats.lessons},{' '}
+                        {STUDENT_SCHEDULE_MANAGER_TEXTS.STATS_JOINT}: {stats.joint}
+                        <br />
+                        {STUDENT_SCHEDULE_MANAGER_TEXTS.PREVIEW_TITLE}{' '}
+                        {lessons.slice(0, LESSON_PREVIEW_LIMIT).map((lesson, index) => (
+                            <span key={index}>
+                                {index > 0 && '; '}
+                                {lesson.group} {lesson.date} {lesson.time} {lesson.subject}
+                            </span>
+                        ))}
+                        <br />
+                        <button type="button" onClick={resetFile} disabled={isLoading}>
+                            {STUDENT_SCHEDULE_MANAGER_TEXTS.REPLACE_FILE_BUTTON}
+                        </button>
+                    </div>
+                )}
 
                 <button type="submit" disabled={isSubmitDisabled} className="primary">
-                    {isLoading ? SCHEDULE_MANAGER_TEXTS.SYNC_IN_PROGRESS : SCHEDULE_MANAGER_TEXTS.SYNC_DEFAULT}
+                    {isLoading ? STUDENT_SCHEDULE_MANAGER_TEXTS.UPLOAD_IN_PROGRESS : STUDENT_SCHEDULE_MANAGER_TEXTS.UPLOAD_DEFAULT}
                 </button>
             </form>
             {message.text && <pre className={`${styles.message} ${styles[message.type]}`}>{message.text}</pre>}

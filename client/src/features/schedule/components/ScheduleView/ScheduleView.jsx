@@ -35,7 +35,7 @@ const DaySchedule = ({ subjects, currentDate }) => {
         const isLast = index === transformedData.length - 1;
         return (
             <SubjectCard
-                key={`${subject.time}-${subject.content}`}
+                key={`${subject.time}-${subject.subject || subject.content}-${subject.teacher || ''}`}
                 subject={subject}
                 status={status}
                 isLast={isLast}
