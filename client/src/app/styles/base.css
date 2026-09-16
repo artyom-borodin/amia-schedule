@@ -85,6 +85,11 @@ textarea:focus {
     padding: var(--space-m);
 }
 
+[data-theme='dark'] .card {
+    border: var(--border-width-sm) solid var(--color-border);
+    box-shadow: none;
+}
+
 * {
     scrollbar-width: none;
     -ms-overflow-style: none;

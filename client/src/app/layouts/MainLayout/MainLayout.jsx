@@ -1,9 +1,12 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
-import { NAV_LINKS, APP_TITLE, LOGO_ALT_TEXT } from '../../constants/uiTexts';
+import { APP_TITLE, LOGO_ALT_TEXT } from '../../constants/uiTexts';
+import { useTheme } from '../../hooks/useTheme';
+import ThemeToggle from '../../../components/ThemeToggle/ThemeToggle';
 import styles from './MainLayout.module.css';
 
 const MainLayout = ({ children }) => {
+    const { theme, toggleTheme } = useTheme();
+
     return (
         <div className={styles.appContainer}>
             <header className={styles.header}>
@@ -12,12 +15,7 @@ const MainLayout = ({ children }) => {
                     <h1>{APP_TITLE}</h1>
                 </div>
                 <nav className={styles.nav}>
-                    <NavLink to="/" className={({ isActive }) => isActive ? `${styles.navLink} ${styles.active}` : styles.navLink}>
-                        {NAV_LINKS.SCHEDULE}
-                    </NavLink>
-                    <NavLink to="/admin" className={({ isActive }) => isActive ? `${styles.navLink} ${styles.active}` : styles.navLink}>
-                        {NAV_LINKS.ADMIN}
-                    </NavLink>
+                    <ThemeToggle theme={theme} onToggle={toggleTheme} />
                 </nav>
             </header>
             <main className={styles.mainContent}>

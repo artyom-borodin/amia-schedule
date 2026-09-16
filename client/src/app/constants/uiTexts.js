@@ -1,7 +1,7 @@
-export const APP_TITLE = 'Расписание занятий AMIA';
-export const LOGO_ALT_TEXT = 'Логотип AMIA';
+export const APP_TITLE = 'Расписание занятий Академии МВД Республики Беларусь';
+export const LOGO_ALT_TEXT = 'Логотип Академии МВД Республики Беларусь';
 
-export const NAV_LINKS = {
-    SCHEDULE: 'Расписание',
-    ADMIN: 'Админ-панель',
+export const THEME_TOGGLE_TEXTS = {
+    SWITCH_TO_DARK: 'Тёмная тема',
+    SWITCH_TO_LIGHT: 'Светлая тема',
 };

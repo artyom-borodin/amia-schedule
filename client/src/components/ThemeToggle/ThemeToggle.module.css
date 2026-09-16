@@ -1,0 +1,24 @@
+.toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--size-icon-container-l);
+    height: var(--size-icon-container-l);
+    padding: var(--space-0);
+    border-radius: var(--border-radius-full);
+    background: none;
+    border: none;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.toggle:hover {
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-tertiary);
+}
+
+.toggle svg {
+    width: var(--size-icon-l);
+    height: var(--size-icon-l);
+}

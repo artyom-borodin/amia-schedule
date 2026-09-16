@@ -46,25 +46,6 @@
     gap: var(--space-s);
 }
 
-.navLink {
-    text-decoration: none;
-    color: var(--color-text-secondary);
-    font-weight: var(--font-weight-semibold);
-    padding: var(--space-xs) var(--space-s);
-    border-radius: var(--border-radius-md);
-    transition: var(--transition-base);
-}
-
-.navLink:hover {
-    color: var(--color-text-primary);
-    background-color: var(--color-bg-tertiary);
-}
-
-.navLink.active {
-    color: var(--color-primary);
-    background-color: var(--color-primary-light);
-}
-
 .mainContent {
     width: 100%;
     flex-grow: 1;
