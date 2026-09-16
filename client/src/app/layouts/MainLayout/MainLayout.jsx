@@ -1,7 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { NAV_LINKS, APP_TITLE, LOGO_ALT_TEXT } from '../../constants/uiTexts';
-import Footer from '../Footer/Footer';
 import styles from './MainLayout.module.css';
 
 const MainLayout = ({ children }) => {
@@ -24,7 +23,6 @@ const MainLayout = ({ children }) => {
             <main className={styles.mainContent}>
                 {children}
             </main>
-            <Footer />
         </div>
     );
 };
