@@ -48,19 +48,21 @@ const NavigationControls = ({ currentDate, setCurrentDate, viewMode }) => {
 
     return (
         <div className={`${styles.dateSelector} card`}>
-            <button className={styles.arrow} onClick={() => changeDate(-step)} aria-label={prevLabel}>
-                <ChevronLeftIcon />
-            </button>
-            <DatePicker
-                selected={currentDate}
-                onChange={(date) => setCurrentDate(date)}
-                customInput={<CustomDateInput />}
-                locale={DEFAULT_LOCALE}
-                dateFormat={DATE_PICKER_DATE_FORMAT}
-            />
-            <button className={styles.arrow} onClick={() => changeDate(step)} aria-label={nextLabel}>
-                <ChevronRightIcon />
-            </button>
+            <div className={styles.dateRow}>
+                <button className={styles.arrow} onClick={() => changeDate(-step)} aria-label={prevLabel}>
+                    <ChevronLeftIcon />
+                </button>
+                <DatePicker
+                    selected={currentDate}
+                    onChange={(date) => setCurrentDate(date)}
+                    customInput={<CustomDateInput />}
+                    locale={DEFAULT_LOCALE}
+                    dateFormat={DATE_PICKER_DATE_FORMAT}
+                />
+                <button className={styles.arrow} onClick={() => changeDate(step)} aria-label={nextLabel}>
+                    <ChevronRightIcon />
+                </button>
+            </div>
             <button className={styles.today} onClick={() => setCurrentDate(new Date())}>
                 {DATE_SELECTOR_TEXTS.TODAY_BUTTON}
             </button>

@@ -2,34 +2,19 @@ import React, { useState, useEffect } from 'react';
 import { publicApi } from '../../../../app/services/api';
 import { SCHEDULE_TYPES } from '../../constants/scheduleTypes';
 import { SCHEDULE_SELECTOR_TEXTS } from '../../constants/componentTexts';
+import ComboBox from '../../../../components/ComboBox/ComboBox';
 import styles from './ScheduleSelector.module.css';
 
 const ScheduleSelector = ({ settings, onSettingsChange }) => {
     const [data, setData] = useState({
-        faculties: [], courses: [], groups: [],
+        groups: [],
         departments: [], teachers: [],
     });
 
     useEffect(() => {
-        publicApi.getFaculties().then(res => setData(prev => ({ ...prev, faculties: res.data.data })));
+        publicApi.getGroups().then(res => setData(prev => ({ ...prev, groups: res.data.data })));
         publicApi.getDepartments().then(res => setData(prev => ({ ...prev, departments: res.data.data })));
     }, []);
-
-    useEffect(() => {
-        if (settings.facultyId) {
-            publicApi.getCourses(settings.facultyId).then(res => setData(prev => ({ ...prev, courses: res.data.data })));
-        } else {
-            setData(prev => ({ ...prev, courses: [], groups: [] }));
-        }
-    }, [settings.facultyId]);
-
-    useEffect(() => {
-        if (settings.courseId) {
-            publicApi.getGroups(settings.courseId).then(res => setData(prev => ({ ...prev, groups: res.data.data })));
-        } else {
-            setData(prev => ({ ...prev, groups: [] }));
-        }
-    }, [settings.courseId]);
 
     useEffect(() => {
         if (settings.departmentId) {
@@ -46,18 +31,17 @@ const ScheduleSelector = ({ settings, onSettingsChange }) => {
         if (name === 'type') {
             newSettings = { type: value };
         }
-        if (name === 'facultyId') {
-            newSettings.courseId = null;
-            newSettings.groupId = null;
-        }
-        if (name === 'courseId') {
-            newSettings.groupId = null;
-        }
-        if (name === 'departmentId') {
-            newSettings.teacherId = null;
-        }
 
         onSettingsChange(newSettings);
+    };
+
+    const handleComboSelect = (key) => (id) => {
+        onSettingsChange({ ...settings, [key]: id });
+    };
+
+    const handleDepartmentSelect = (id) => {
+        if (String(id) === String(settings.departmentId)) return;
+        onSettingsChange({ ...settings, departmentId: id, teacherId: null });
     };
 
     return (
@@ -71,44 +55,38 @@ const ScheduleSelector = ({ settings, onSettingsChange }) => {
             </div>
 
             {settings.type === SCHEDULE_TYPES.STUDENT ? (
-                <>
-                    <div className={styles.row}>
-                        <label>{SCHEDULE_SELECTOR_TEXTS.FACULTY_LABEL}</label>
-                        <select name="facultyId" value={settings.facultyId || ''} onChange={handleSettingChange}>
-                            <option value="">{SCHEDULE_SELECTOR_TEXTS.PLACEHOLDER_FACULTY}</option>
-                            {data.faculties.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}
-                        </select>
-                    </div>
-                    <div className={styles.row}>
-                        <label>{SCHEDULE_SELECTOR_TEXTS.COURSE_LABEL}</label>
-                        <select name="courseId" value={settings.courseId || ''} onChange={handleSettingChange} disabled={!settings.facultyId}>
-                            <option value="">{SCHEDULE_SELECTOR_TEXTS.PLACEHOLDER_COURSE}</option>
-                            {data.courses.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                        </select>
-                    </div>
-                    <div className={styles.row}>
-                        <label>{SCHEDULE_SELECTOR_TEXTS.GROUP_LABEL}</label>
-                        <select name="groupId" value={settings.groupId || ''} onChange={handleSettingChange} disabled={!settings.courseId}>
-                            <option value="">{SCHEDULE_SELECTOR_TEXTS.PLACEHOLDER_GROUP}</option>
-                            {data.groups.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
-                        </select>
-                    </div>
-                </>
+                <div className={styles.row}>
+                    <label htmlFor="group-combo">{SCHEDULE_SELECTOR_TEXTS.GROUP_LABEL}</label>
+                    <ComboBox
+                        id="group-combo"
+                        value={settings.groupId}
+                        items={data.groups}
+                        onSelect={handleComboSelect('groupId')}
+                        placeholder={SCHEDULE_SELECTOR_TEXTS.PLACEHOLDER_GROUP}
+                    />
+                </div>
             ) : (
                 <>
                     <div className={styles.row}>
-                        <label>{SCHEDULE_SELECTOR_TEXTS.DEPARTMENT_LABEL}</label>
-                        <select name="departmentId" value={settings.departmentId || ''} onChange={handleSettingChange}>
-                            <option value="">{SCHEDULE_SELECTOR_TEXTS.PLACEHOLDER_DEPARTMENT}</option>
-                            {data.departments.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
-                        </select>
+                        <label htmlFor="department-combo">{SCHEDULE_SELECTOR_TEXTS.DEPARTMENT_LABEL}</label>
+                        <ComboBox
+                            id="department-combo"
+                            value={settings.departmentId}
+                            items={data.departments}
+                            onSelect={handleDepartmentSelect}
+                            placeholder={SCHEDULE_SELECTOR_TEXTS.PLACEHOLDER_DEPARTMENT}
+                        />
                     </div>
                     <div className={styles.row}>
-                        <label>{SCHEDULE_SELECTOR_TEXTS.TEACHER_LABEL}</label>
-                        <select name="teacherId" value={settings.teacherId || ''} onChange={handleSettingChange} disabled={!settings.departmentId}>
-                            <option value="">{SCHEDULE_SELECTOR_TEXTS.PLACEHOLDER_TEACHER}</option>
-                            {data.teachers.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
-                        </select>
+                        <label htmlFor="teacher-combo">{SCHEDULE_SELECTOR_TEXTS.TEACHER_LABEL}</label>
+                        <ComboBox
+                            id="teacher-combo"
+                            value={settings.teacherId}
+                            items={data.teachers}
+                            onSelect={handleComboSelect('teacherId')}
+                            placeholder={SCHEDULE_SELECTOR_TEXTS.PLACEHOLDER_TEACHER}
+                            disabled={!settings.departmentId}
+                        />
                     </div>
                 </>
             )}

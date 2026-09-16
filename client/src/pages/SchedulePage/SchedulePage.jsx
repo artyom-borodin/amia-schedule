@@ -16,8 +16,6 @@ import styles from './SchedulePage.module.css';
 
 const DEFAULT_SETTINGS = {
     type: SCHEDULE_TYPES.STUDENT,
-    facultyId: null,
-    courseId: null,
     groupId: null,
     departmentId: null,
     teacherId: null,
