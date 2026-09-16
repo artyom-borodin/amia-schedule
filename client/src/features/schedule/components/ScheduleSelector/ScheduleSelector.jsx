@@ -5,6 +5,11 @@ import { SCHEDULE_SELECTOR_TEXTS } from '../../constants/componentTexts';
 import ComboBox from '../../../../components/ComboBox/ComboBox';
 import styles from './ScheduleSelector.module.css';
 
+const TYPE_ITEMS = [
+    { id: SCHEDULE_TYPES.STUDENT, name: SCHEDULE_SELECTOR_TEXTS.TYPE_STUDENT },
+    { id: SCHEDULE_TYPES.TEACHER, name: SCHEDULE_SELECTOR_TEXTS.TYPE_TEACHER },
+];
+
 const ScheduleSelector = ({ settings, onSettingsChange }) => {
     const [data, setData] = useState({
         groups: [],
@@ -24,15 +29,9 @@ const ScheduleSelector = ({ settings, onSettingsChange }) => {
         }
     }, [settings.departmentId]);
 
-    const handleSettingChange = (e) => {
-        const { name, value } = e.target;
-        let newSettings = { ...settings, [name]: value || null };
-
-        if (name === 'type') {
-            newSettings = { type: value };
-        }
-
-        onSettingsChange(newSettings);
+    const handleTypeSelect = (id) => {
+        if (!id || id === settings.type) return;
+        onSettingsChange({ type: id });
     };
 
     const handleComboSelect = (key) => (id) => {
@@ -47,11 +46,14 @@ const ScheduleSelector = ({ settings, onSettingsChange }) => {
     return (
         <div className={styles.container}>
             <div className={styles.row}>
-                <label>{SCHEDULE_SELECTOR_TEXTS.SHOW_SCHEDULE_LABEL}</label>
-                <select name="type" value={settings.type || SCHEDULE_TYPES.STUDENT} onChange={handleSettingChange}>
-                    <option value={SCHEDULE_TYPES.STUDENT}>{SCHEDULE_SELECTOR_TEXTS.TYPE_STUDENT}</option>
-                    <option value={SCHEDULE_TYPES.TEACHER}>{SCHEDULE_SELECTOR_TEXTS.TYPE_TEACHER}</option>
-                </select>
+                <label htmlFor="type-combo">{SCHEDULE_SELECTOR_TEXTS.SHOW_SCHEDULE_LABEL}</label>
+                <ComboBox
+                    id="type-combo"
+                    value={settings.type || SCHEDULE_TYPES.STUDENT}
+                    items={TYPE_ITEMS}
+                    onSelect={handleTypeSelect}
+                    placeholder={SCHEDULE_SELECTOR_TEXTS.PLACEHOLDER_TYPE}
+                />
             </div>
 
             {settings.type === SCHEDULE_TYPES.STUDENT ? (

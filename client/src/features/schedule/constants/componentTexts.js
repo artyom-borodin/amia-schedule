@@ -18,6 +18,7 @@ export const SCHEDULE_SELECTOR_TEXTS = {
     GROUP_LABEL: 'Группа:',
     DEPARTMENT_LABEL: 'Кафедра:',
     TEACHER_LABEL: 'Преподаватель:',
+    PLACEHOLDER_TYPE: 'Выберите тип',
     PLACEHOLDER_GROUP: 'Выберите группу',
     PLACEHOLDER_DEPARTMENT: 'Выберите кафедру',
     PLACEHOLDER_TEACHER: 'Выберите преподавателя',
