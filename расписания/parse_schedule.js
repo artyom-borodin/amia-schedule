@@ -32,7 +32,11 @@ function parseContent(raw) {
   let text = raw.replace(/\r/g, '').trim();
 
   let classroom = null;
-  const clsRe = /(ауд\.?\s*\d+[А-ЯЁа-яё]?[\d\-\.\s]*(?:\s*(?:ФКМ|МАШ|БАГ|ГОР))?|Л\/з\s*№\s*\d+[А-ЯЁа-яё]?[\d\-\.\s]*(?:\s*(?:ФКМ|МАШ|БАГ|ГОР))?|(?:Тир|с\/з|А\/з|спорт\.?\s*гор\.?|спортгородок)\s*МАШ|СИЗО\s*\d*)/gi;
+  const ROOM_LETTER = '(?:(?!(?:ФКМ|МАШ|БАГ|ГОР))[A-Za-zА-ЯЁа-яё])?';
+  const clsRe = new RegExp(
+    '(ауд\\.?\\s*\\d+' + ROOM_LETTER + '[\\d\\-\\.\\s]*(?:\\s*(?:ФКМ|МАШ|БАГ|ГОР))?' +
+    '|Л\\/з\\s*№\\s*\\d+' + ROOM_LETTER + '[\\d\\-\\.\\s]*(?:\\s*(?:ФКМ|МАШ|БАГ|ГОР))?' +
+    '|(?:Тир|с\\/з|А\\/з|спорт\\.?\\s*гор\\.?|спортгородок)\\s*МАШ|СИЗО\\s*\\d*)', 'gi');
   const clsAll = text.match(clsRe);
   if (clsAll) {
     classroom = [...new Set(clsAll.map(s => s.replace(/\s+/g, ' ').trim()))].join(', ');
@@ -62,6 +66,9 @@ function parseContent(raw) {
   }
 
   let topic = null;
+  // нормализуем опечатку "т.т.3-13" -> "т. 3-13", иначе первое "т." останется мусором в предмете;
+  // первый "т." обязан быть отдельным токеном (начало/пробел/скобка), иначе "прест. т.1" -> "прес"
+  text = text.replace(/(^|[\s(])т\.\s*т\.\s*(\d)/gi, '$1т. $2');
   const topicRe = /т\.\s*\d+(?:\s*[\.\,\-\/]\s*\d+)*/i;
   const topicM = text.match(topicRe);
   if (topicM) {
@@ -72,8 +79,15 @@ function parseContent(raw) {
 
   let lessonType = 'unknown';
   let typeLabel = null;
+  // "к.р." без границ бьёт по инициалам ("Сидоров К.Р.") и словам ("знак. решения"),
+  // поэтому ищем по тексту БЕЗ преподавателей (они вырезаны выше) и с границами токена.
+  // Покрывает: к.р. / к. р. / к.раб. / контр.раб. / контр. раб. / контр. работа / контрольная работа
+  const CONTROL_RE = /(?:^|[\s(])контр(?:ольн[а-яё]*)?\.?\s*раб(?:от[а-яё]*)?\.?(?=[\s).,;:!?]|$)|(?:^|[\s(])к\.\s*р(?:аб)?\.?(?=[\s).,;:!?]|$)/i;
+  const CONTROL_CLEAN_RE = /(^|[\s(])(?:контр(?:ольн[а-яё]*)?\.?\s*раб(?:от[а-яё]*)?\.?|к\.\s*р(?:аб)?\.?)(?=[\s).,;:!?]|$)/gi;
   if (/диф\.?\s*зач/i.test(raw)) { lessonType = 'dif_zachet'; typeLabel = 'Диф. зачёт'; }
   else if (/зач/i.test(raw)) { lessonType = 'zachet'; typeLabel = 'Зачёт'; }
+  else if (/коллоквиум/i.test(raw)) { lessonType = 'colloquium'; typeLabel = 'Коллоквиум'; }
+  else if (CONTROL_RE.test(text)) { lessonType = 'control'; typeLabel = 'Контр. работа'; }
   else if (/информационный час|инф\.\s*час|курат/i.test(raw)) { lessonType = 'info'; typeLabel = 'Инф. час'; }
   else if (/лекция/i.test(raw)) { lessonType = 'lecture'; typeLabel = 'Лекция'; }
   else if (/(?:^|\s)л(?:\s|$|[.,])/i.test(' ' + text + ' ')) { lessonType = 'lecture'; typeLabel = 'Лекция'; }
@@ -88,15 +102,20 @@ function parseContent(raw) {
 
   text = text.replace(/диф\.?\s*зач[её]т?/gi, ' ');
   text = text.replace(/зач[её]т/gi, ' ');
+  text = text.replace(/коллоквиум/gi, ' ');
+  text = text.replace(CONTROL_CLEAN_RE, '$1 ');
   text = text.replace(/лекция/gi, ' ');
   text = text.replace(/(^|\s)л(\s|$|[.,])/gi, '$1 $2');
   text = text.replace(/лабораторная работа/gi, ' ');
   text = text.replace(/(^|\s)(?:лб\.?|лаб\.?)(\s|$|[.,])/gi, '$1 $2');
   text = text.replace(/(^|\s)пр\*?(\s|$|[.,])/gi, '$1 $2');
   text = text.replace(/(^|\s)[сc]\*?(\s|$|[.,])/gi, '$1 $2');
+  text = text.replace(/\(\s*\)/g, ' '); // пустые скобки после вырезания маркеров: "(к.р.)" -> " "
   const subject = text.replace(/\s+/g, ' ').trim()
     .replace(/^[,\-\s]+|[,\-\s]+$/g, '')
-    .replace(/\s+/g, ' ').trim();
+    .replace(/\s+/g, ' ').trim()
+    // страховка от опечаток вида "т.т.3-13": одинокое "т." в хвосте предмета
+    .replace(/\sт\.?$/i, '');
 
   if (lessonType === 'unknown' && /^информационный$/i.test(subject)) {
     return { subject: 'Информационный час', topic: null, lessonType: 'info', type: 'Инф. час', teacher: null, classroom, content_raw: contentRawNorm };
