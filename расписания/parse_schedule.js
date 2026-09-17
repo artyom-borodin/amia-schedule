@@ -32,11 +32,19 @@ function parseContent(raw) {
   let text = raw.replace(/\r/g, '').trim();
 
   let classroom = null;
-  const ROOM_LETTER = '(?:(?!(?:ФКМ|МАШ|БАГ|ГОР))[A-Za-zА-ЯЁа-яё])?';
+  const ROOM_LETTER = '(?:(?!(?:ФКМ|МАШ|БАГ|ГОР))[A-Za-zА-ЯЁа-яё](?![A-Za-zА-ЯЁа-яё]))?';
+  const BUILDING = '(?:ФКМ|МАШ|БАГ|ГОР)';
+  // \b не работает с кириллицей (считает её не-словом), поэтому свои границы
+  const LB = '(?<![A-Za-zА-ЯЁа-яё0-9])';
+  const LB_DOT = '(?<![A-Za-zА-ЯЁа-яё0-9.])'; // для "п." — не цеплять инициалы вида Э.П. + номер
+  const RB = '(?![A-Za-zА-ЯЁа-яё0-9])';
   const clsRe = new RegExp(
-    '(ауд\\.?\\s*\\d+' + ROOM_LETTER + '[\\d\\-\\.\\s]*(?:\\s*(?:ФКМ|МАШ|БАГ|ГОР))?' +
-    '|Л\\/з\\s*№\\s*\\d+' + ROOM_LETTER + '[\\d\\-\\.\\s]*(?:\\s*(?:ФКМ|МАШ|БАГ|ГОР))?' +
-    '|(?:Тир|с\\/з|А\\/з|спорт\\.?\\s*гор\\.?|спортгородок)\\s*МАШ|СИЗО\\s*\\d*)', 'gi');
+    '(ауд\\s*\\.?\\s*(?:п\\.\\s*)?\\d+\\s*' + ROOM_LETTER + '\\s*[\\d\\-\\.\\s]*(?:\\s*' + BUILDING + ')?' +
+    '|Л\\/з\\s*№\\s*\\d+\\s*' + ROOM_LETTER + '\\s*[\\d\\-\\.\\s]*(?:\\s*' + BUILDING + ')?' +
+    '|' + LB_DOT + 'п\\.\\s*\\d+\\s*' + ROOM_LETTER + '\\s*[\\d\\-\\.]*\\s*' + BUILDING + RB +
+    '|' + LB + '\\d+(?:-\\d+)?\\s*' + ROOM_LETTER + '\\s*' + BUILDING + RB +
+    '|(?:Тир|с\\/зал|с\\/з|А\\/з|спорт\\/г|спортзал|спорт\\.?\\s*гор\\.?|спорт\\.?\\s*городок|спортгородок|Стрельбище|Полигон|бассейн)\\s*(?:№\\s*\\d+\\s*' + ROOM_LETTER + '\\s*)?(?:\\s*' + BUILDING + ')?' + RB +
+    '|СИЗО\\s*\\d*)', 'gi');
   const clsAll = text.match(clsRe);
   if (clsAll) {
     classroom = [...new Set(clsAll.map(s => s.replace(/\s+/g, ' ').trim()))].join(', ');
