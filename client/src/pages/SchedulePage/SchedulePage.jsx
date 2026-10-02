@@ -114,11 +114,6 @@ function SchedulePage() {
                 />
             </div>
 
-            <div className={styles.disclaimer}>
-                {settings.type === SCHEDULE_TYPES.STUDENT && disclaimers.student && <p>{disclaimers.student}</p>}
-                {settings.type === SCHEDULE_TYPES.TEACHER && disclaimers.teacher && <p>{disclaimers.teacher}</p>}
-            </div>
-
             {scheduleTarget ? (
                 <>
                     <ScheduleMetaInfo lastUpdated={lastUpdated} />
@@ -133,6 +128,11 @@ function SchedulePage() {
             ) : (
                 <Placeholder text={SCHEDULE_MESSAGES.PLACEHOLDER} />
             )}
+
+            <div className={styles.disclaimer}>
+                {settings.type === SCHEDULE_TYPES.STUDENT && disclaimers.student && <p>{disclaimers.student}</p>}
+                {settings.type === SCHEDULE_TYPES.TEACHER && disclaimers.teacher && <p>{disclaimers.teacher}</p>}
+            </div>
         </>
     );
 }

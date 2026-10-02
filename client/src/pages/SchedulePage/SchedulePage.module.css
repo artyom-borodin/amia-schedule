@@ -7,7 +7,7 @@
 
 .disclaimer {
     text-align: center;
-    margin-bottom: var(--space-m);
+    margin-top: var(--space-m);
     padding: var(--space-s) var(--space-m);
     background-color: var(--color-warning-bg);
     border-radius: var(--border-radius-md);
