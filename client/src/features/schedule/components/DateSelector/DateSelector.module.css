@@ -4,12 +4,15 @@
     flex-wrap: wrap;
     gap: var(--space-xs) var(--space-m);
     padding: var(--space-s) var(--space-m);
+    flex: 1 1 24rem;
+    min-width: 0;
 }
 
 .dateRow {
     display: flex;
     align-items: center;
     flex: 1 1 auto;
+    min-width: 0;
 }
 
 .dateInfo {
@@ -19,6 +22,7 @@
     cursor: pointer;
     gap: var(--space-m);
     text-align: left;
+    min-width: 0;
     padding: var(--space-xs);
     border-radius: var(--border-radius-md);
     transition: background-color var(--transition-duration) var(--transition-timing-function);
@@ -64,6 +68,7 @@
     color: var(--color-text-primary);
     padding: var(--space-s) var(--space-m);
     text-align: center;
+    overflow-wrap: anywhere;
 }
 
 .arrow {
@@ -118,5 +123,17 @@
 
 .dateRow > :global(.react-datepicker-wrapper) {
     flex-grow: 1;
+    min-width: 0;
     text-align: center;
+}
+
+@media (max-width: 640px) {
+    .dateSelector {
+        width: 100%;
+        flex-basis: auto;
+        padding-inline: var(--space-s);
+    }
+
+    .dateRow { min-width: 0; }
+    .weekRange { font-size: var(--fs-400); padding-inline: var(--space-xs); }
 }

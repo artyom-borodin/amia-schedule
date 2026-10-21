@@ -21,6 +21,13 @@ const MainLayout = ({ children }) => {
             <main className={styles.mainContent}>
                 {children}
             </main>
+            <footer className={styles.footer}>
+                <p className={styles.footerTitle}>Разработчики</p>
+                <div className={styles.contacts}>
+                    <a href="mailto:romanpearsonspecter@proton.me">Война Роман <span>romanpearsonspecter@proton.me</span></a>
+                    <a href="mailto:artyom-borodin@proton.me">Бородин Артем <span>artyom-borodin@proton.me</span></a>
+                </div>
+            </footer>
         </div>
     );
 };

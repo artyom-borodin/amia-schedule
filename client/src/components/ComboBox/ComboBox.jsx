@@ -18,7 +18,7 @@ const ComboBox = ({ id, value, items, onSelect, placeholder, disabled }) => {
                 disabled={disabled}
             >
                 <option value="">{placeholder ?? ''}</option>
-                {items.map((item) => (
+                {(Array.isArray(items) ? items : []).map((item) => (
                     <option key={item.id} value={String(item.id)}>
                         {item.name}
                     </option>

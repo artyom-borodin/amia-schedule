@@ -17,13 +17,22 @@ const ScheduleSelector = ({ settings, onSettingsChange }) => {
     });
 
     useEffect(() => {
-        publicApi.getGroups().then(res => setData(prev => ({ ...prev, groups: res.data.data })));
-        publicApi.getDepartments().then(res => setData(prev => ({ ...prev, departments: res.data.data })));
+        publicApi.getGroups()
+            .then(res => setData(prev => ({ ...prev, groups: Array.isArray(res?.data?.data) ? res.data.data : [] })))
+            .catch(error => console.error('Failed to load groups:', error));
+        publicApi.getDepartments()
+            .then(res => setData(prev => ({ ...prev, departments: Array.isArray(res?.data?.data) ? res.data.data : [] })))
+            .catch(error => console.error('Failed to load departments:', error));
     }, []);
 
     useEffect(() => {
         if (settings.departmentId) {
-            publicApi.getTeachers(settings.departmentId).then(res => setData(prev => ({ ...prev, teachers: res.data.data })));
+            publicApi.getTeachers(settings.departmentId)
+                .then(res => setData(prev => ({ ...prev, teachers: Array.isArray(res?.data?.data) ? res.data.data : [] })))
+                .catch(error => {
+                    console.error('Failed to load teachers:', error);
+                    setData(prev => ({ ...prev, teachers: [] }));
+                });
         } else {
             setData(prev => ({ ...prev, teachers: [] }));
         }

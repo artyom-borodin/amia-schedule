@@ -95,6 +95,8 @@
 
 .card {
     grid-column: 3;
+    min-width: 0;
+    overflow-wrap: anywhere;
     padding: var(--space-m);
     border-left-width: var(--border-width-xl);
     border-left-style: solid;
@@ -132,6 +134,7 @@
     font-weight: var(--font-weight-semibold);
     font-size: var(--fs-300);
     margin: var(--space-0);
+    overflow-wrap: anywhere;
 }
 
 .type {

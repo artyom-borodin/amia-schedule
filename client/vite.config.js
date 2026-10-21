@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 
-const API_PROXY_TARGET = 'http://localhost:3001';
+const API_PROXY_TARGET = 'http://localhost:3003';
 
 export default defineConfig({
   root: __dirname,

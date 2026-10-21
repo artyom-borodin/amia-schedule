@@ -12,6 +12,7 @@ import ViewModeToggle from '../../features/schedule/components/ViewModeToggle/Vi
 import ScheduleView from '../../features/schedule/components/ScheduleView/ScheduleView';
 import Placeholder from '../../features/schedule/components/Placeholder/Placeholder';
 import ScheduleMetaInfo from '../../features/schedule/components/ScheduleMetaInfo/ScheduleMetaInfo';
+import LessonCountdown from '../../features/schedule/components/LessonCountdown/LessonCountdown';
 import styles from './SchedulePage.module.css';
 
 const DEFAULT_SETTINGS = {
@@ -30,20 +31,6 @@ function SchedulePage() {
     const [lastUpdated, setLastUpdated] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
-    const [disclaimers, setDisclaimers] = useState({ student: '', teacher: '' });
-
-    useEffect(() => {
-        const fetchDisclaimers = async () => {
-            try {
-                const res = await publicApi.getDisclaimers();
-                setDisclaimers(res.data.data);
-            } catch (err) {
-                console.error("Failed to fetch disclaimers:", err);
-            }
-        };
-        fetchDisclaimers();
-    }, []);
-
     useEffect(() => {
         if (!settings.viewMode) {
             setSettings(prev => ({ ...prev, viewMode: VIEW_MODES.DAY }));
@@ -80,8 +67,9 @@ function SchedulePage() {
                     currentDate,
                     settings.viewMode
                 );
-                setScheduleData(res.data.data.schedule);
-                setLastUpdated(res.data.data.lastUpdated);
+                const data = res?.data?.data || {};
+                setScheduleData(data.schedule ?? null);
+                setLastUpdated(data.lastUpdated ?? null);
             } catch (err) {
                 console.error(err);
                 setError(SCHEDULE_MESSAGES.ERROR);
@@ -117,6 +105,9 @@ function SchedulePage() {
             {scheduleTarget ? (
                 <>
                     <ScheduleMetaInfo lastUpdated={lastUpdated} />
+                    {settings.viewMode === VIEW_MODES.DAY && currentDate.toDateString() === new Date().toDateString() && !isLoading && !error && scheduleData && (
+                        <LessonCountdown schedule={scheduleData} date={currentDate} />
+                    )}
                     <ScheduleView
                         scheduleData={scheduleData}
                         isLoading={isLoading}
@@ -128,11 +119,6 @@ function SchedulePage() {
             ) : (
                 <Placeholder text={SCHEDULE_MESSAGES.PLACEHOLDER} />
             )}
-
-            <div className={styles.disclaimer}>
-                {settings.type === SCHEDULE_TYPES.STUDENT && disclaimers.student && <p>{disclaimers.student}</p>}
-                {settings.type === SCHEDULE_TYPES.TEACHER && disclaimers.teacher && <p>{disclaimers.teacher}</p>}
-            </div>
         </>
     );
 }
