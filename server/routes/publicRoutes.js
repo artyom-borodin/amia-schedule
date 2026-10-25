@@ -108,8 +108,18 @@ router.get('/schedule', (req, res) => {
                 scheduleResponse = {};
                 const start = new Date(startDate);
                 const end = new Date(endDate);
+                const maxRangeMs = 31 * 24 * 60 * 60 * 1000;
 
-                for (let d = start; d <= end; d.setDate(d.getDate() + 1)) {
+                if (
+                    Number.isNaN(start.getTime()) ||
+                    Number.isNaN(end.getTime()) ||
+                    end < start ||
+                    (end - start) > maxRangeMs
+                ) {
+                    return res.status(400).json({ error: 'Invalid date range (maximum 31 days)' });
+                }
+
+                for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
                     const year = d.getFullYear();
                     const month = String(d.getMonth() + 1).padStart(2, '0');
                     const day = String(d.getDate()).padStart(2, '0');

@@ -73,7 +73,7 @@ const db = new sqlite3.Database(DB_SOURCE, (err) => {
                     if (!row) {
                         db.run('INSERT INTO admins (accessKey, isSuperAdmin) VALUES (?, 1)', [superAdminKey], (err) => {
                             if (err) console.error('Could not create super admin:', err);
-                            else console.log(`Super admin created with key: ${superAdminKey}`);
+                            else console.log('Super admin created successfully.');
                         });
                     }
                 });

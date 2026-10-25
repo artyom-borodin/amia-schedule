@@ -1,18 +1,28 @@
 const db = require('../database/database');
 const crypto = require('crypto');
 const axios = require('axios');
+const auth = require('../middleware/auth');
 const { processAndSaveSchedule, saveStudentScheduleFromJson } = require('./scheduleService');
 const API_MESSAGES = require('../constants/apiMessages');
 const { convertAndReadWorkbook } = require('../utils/converter');
 
 exports.loginAdmin = (req, res) => {
+    if (auth.isRateLimited(req)) {
+        return res.status(429).json({ error: API_MESSAGES.TOO_MANY_ATTEMPTS });
+    }
+
     const { accessKey } = req.body;
-    if (!accessKey) {
+    if (!accessKey || typeof accessKey !== 'string') {
         return res.status(400).json({ error: API_MESSAGES.ACCESS_KEY_REQUIRED });
     }
     db.get("SELECT id, isSuperAdmin FROM admins WHERE accessKey = ?", [accessKey], (err, admin) => {
         if (err) return res.status(500).json({ error: err.message });
-        if (!admin) return res.status(401).json({ error: API_MESSAGES.INVALID_ACCESS_KEY });
+        if (!admin) {
+            auth.recordFailedAttempt(req);
+            return res.status(401).json({ error: API_MESSAGES.INVALID_ACCESS_KEY });
+        }
+
+        auth.clearFailedAttempts(req);
         
         if (admin.isSuperAdmin) {
             res.json({ 
@@ -39,7 +49,7 @@ exports.loginAdmin = (req, res) => {
 };
 
 exports.createAdmin = (req, res) => {
-    const newAdminKey = crypto.randomBytes(4).toString('hex').slice(0, 7);
+    const newAdminKey = crypto.randomBytes(16).toString('hex');
     db.run('INSERT INTO admins (accessKey, isSuperAdmin) VALUES (?, 0)', [newAdminKey], function (err) {
         if (err) return res.status(500).json({ error: err.message });
         res.status(201).json({
